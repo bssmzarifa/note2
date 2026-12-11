@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -761,6 +761,31 @@ body.pnCamp .trow.tap:not(.ghost){min-height:64px;padding:12px 14px;border-radiu
 body.pnCamp .trow.tap:not(.ghost) .m b{font-size:16px;font-weight:700}
 body.pnCamp .trow.tap:not(.ghost):active{background:#F1EDE4}
 body.pnCamp .cmtag{font-size:13px;font-style:normal;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap}
+</style><style id="sk_cycles">/* v55 · دورات التكية */
+body.pnTk .tkseg button{padding:6px 2px}
+.cycard{cursor:pointer}
+.cycard .cyt{display:flex;align-items:center;gap:8px;font-family:var(--ui)}
+.cycard .cyt b{font-size:18px;font-weight:700;color:#1C2430}
+.cycard .cyt u,.cyrange u,.cybanner u{text-decoration:none;background:#E4F2E1;color:#27692C;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.cycard .cyr{font-family:var(--ui);font-size:14px;color:#4F5967;margin-top:4px}
+.cycard .cys{display:flex;gap:16px;margin-top:10px;font-family:var(--ui);font-size:13px;color:#4F5967}
+.cycard .cys b{font-size:20px;color:#0C447C;margin-inline-end:2px}
+body.pnTk #grid .cd.cycard.cur{box-shadow:0 0 0 2px #0C447C,0 2px 8px rgba(28,36,48,.06)}
+.cyintro .hint{font-family:var(--ui);font-size:14px;color:#4F5967;line-height:1.7;margin-top:4px}
+.cyloose{grid-column:1/-1;font-family:var(--ui);font-size:13px;color:#7A4208;background:#FBEBD3;border-radius:12px;padding:10px 14px}
+body.pnTk #grid .cd.cybanner{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#E3EDF8;box-shadow:none;cursor:pointer;padding:12px 16px}
+.cybanner span{display:flex;flex-direction:column;font-family:var(--ui)}
+.cybanner i{font-style:normal;font-size:12px;color:#0C447C}
+.cybanner b{font-size:16px;color:#0C447C}
+.cybanner .cybn{flex-direction:row;align-items:baseline;gap:4px;font-size:13px;color:#0C447C;white-space:nowrap}
+.cyscr .cyrange{font-family:var(--ui);font-size:15px;color:#4F5967;margin:6px 2px 10px;display:flex;gap:8px;align-items:center}
+.cyscr .cyshare{width:100%;min-height:48px;border-radius:14px;margin:10px 0 4px;font-weight:700}
+.cyscr .cyday{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 2px;border:0;border-bottom:1px solid #EFEBE3;background:none;text-align:start;font-family:var(--ui);color:#1C2430}
+.cyscr .cyday:last-child{border-bottom:0}
+.cyscr .cyday span{display:flex;flex-direction:column}
+.cyscr .cyday b{font-size:15px}
+.cyscr .cyday i{font-style:normal;font-size:13px;color:#4F5967}
+.cyscr .cyday em{font-style:normal;font-size:13px;font-weight:700;color:#7A4208;background:#FBEBD3;border-radius:999px;padding:3px 10px;white-space:nowrap}
 </style><style id="sk_fam">/* night 2 · family form cards */
 html body .fgrp{background:#fff;border-radius:18px;padding:6px 14px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(28,36,48,.06),0 2px 8px rgba(28,36,48,.04)}
 html body .fgrp .fgh,html body .fgrp>.rphead:first-child{font-family:var(--ui);font-size:16px;font-weight:700;color:#1C2430;padding:10px 0 2px;margin:0}
@@ -914,6 +939,9 @@ html body .cmoney .dist span{color:#7A4208}
 html body .cmoney .out span{color:#A32D2D}
 html body .acch .av{color:#27692C}
 body.pnNotesSec .tkaddc,body.pnNotesSec .cd.tkaddc{color:#0C447C;background:rgba(255,255,255,.92)}
+</style><style id="sk_zzoom">/* stop double-tap zoom (iOS) without blocking scrolling or pinch */
+html,body,*{touch-action:manipulation}
+html,body{overflow-x:hidden;max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </style></head>
 <body>
 <div id="lock" hidden>
@@ -1160,7 +1188,7 @@ document.addEventListener('click',e=>{const nb=e.target.closest('#bnav [data-nav
 let migrate=true;
 
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.classList.toggle('ar',lang==='ar');
- $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v53';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
+ $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v55';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
 function toggleLang(){lang=lang==='ar'?'en':'ar';S.set('lang',lang);applyLang();if(!$('#app').hidden)render();else lockText();}
 $('#langBtn').onclick=toggleLang;$('#lockLang').onclick=toggleLang;
 
@@ -1266,7 +1294,7 @@ function card(it){
  const tel=telOf(it.num);
  return `<div class="cd tape${dn}" data-id="${it.id}" role="button" tabindex="0" ${r}>${pin}<div class="lb">${t('lblPhone')}${tag}</div><div class="big">${hl(it.name)}</div><div class="num">${hl(it.num)}</div><div class="pact"><button class="mini" data-copy="${esc(tel)}">${t('copy')}</button><a class="mini call" href="tel:${esc(tel)}"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z" fill="currentColor"/></svg>${t('call')}</a></div>${foot}</div>`}
 
-function render(){document.body.classList.toggle('pnCamp',tab===7);document.body.classList.toggle('pnTk',tab===4);document.body.classList.toggle('pnNotesSec',[0,1,2,3,5,6].indexOf(tab)>-1);document.body.classList.toggle('pnToday',tab===8);if(window.pnSkinI18n)pnSkinI18n();if(tab===7)setTimeout(()=>{const h=document.querySelector('.cmhead b'),a=document.querySelector('.cmhead span'),t=document.getElementById('cmTopSub');if(t)t.textContent=h?(h.textContent+(a&&a.textContent?' · '+a.textContent:'')):'';const on=document.querySelector('.cmchips .tkpchip.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})},0);
+function render(){document.body.classList.toggle('pnCamp',tab===7);document.body.classList.toggle('pnTk',tab===4);document.body.classList.toggle('pnNotesSec',[0,1,2,3,5,6].indexOf(tab)>-1);document.body.classList.toggle('pnToday',tab===8);if(window.pnSkinI18n)pnSkinI18n();setTimeout(()=>{const p=document.querySelector('body>.tkp.cyscr.open');if(p&&p.dataset.id&&cyList().some(x=>x.id===p.dataset.id))cyOpen(p.dataset.id,true)},0);if(tab===7)setTimeout(()=>{const h=document.querySelector('.cmhead b'),a=document.querySelector('.cmhead span'),t=document.getElementById('cmTopSub');if(t)t.textContent=h?(h.textContent+(a&&a.textContent?' · '+a.textContent:'')):'';const on=document.querySelector('.cmchips .tkpchip.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})},0);
  bnavPaint();if(NOTES_TABS.indexOf(tab)>-1)lastNotesTab=tab;
  if(tab===8){todayHome();$('#storeWarn').hidden=storeOK;selBar();camShow();return}
  const list=(items||[]).slice().sort((a,b)=>b.ts-a.ts);
@@ -1521,6 +1549,74 @@ function tkDefault(){const base=[{n:'الأرز',u:'كجم',q:20},{n:'الزيت
  return{dishes:[{id:uid(),name:'أرز كبسة',ings:cp()},{id:uid(),name:'كبسة بلحمة',ings:[...cp(),{n:'اللحمة',u:'كجم',q:0}]}],places:['مواصي خانيونس'],days:[]}}
 let tk=S.get('tk',null);if(!tk||!Array.isArray(tk.days)||!Array.isArray(tk.dishes)||!tk.dishes.length)tk=tkDefault();tkFix();
 let tkOff=0,tkView='days',tkPer='month';
+/* ---------- v55 · دورات التكية: كل دورة من تاريخ لتاريخ، يحددها المستخدم ---------- */
+let cySel=null;
+function cyList(){if(!Array.isArray(tk.cycles))tk.cycles=[];return tk.cycles}
+function cySorted(){return cyList().slice().sort((a,b)=>(a.from||'').localeCompare(b.from||''))}
+function cyDays(c){return tk.days.filter(d=>d.date>=c.from&&(!c.to||d.date<=c.to)).sort(tkSort)}
+function cyNow(){const td=ymd(new Date());return cySorted().filter(c=>c.from<=td&&(!c.to||c.to>=td)).pop()||null}
+function cyOf(date){return cySorted().filter(c=>date>=c.from&&(!c.to||date<=c.to)).pop()||null}
+function cyD(x,A){return x?tkDate(x,A?'ar':'en').replace(/ \d{4}$/,''):''}
+function cyRange(c,A){return cyD(c.from,A)+' ← '+(c.to?cyD(c.to,A):(A?'لسا شغّالة':'ongoing'))}
+function cyPick(){const L=cySorted();if(!L.length)return null;if(cySel){const c=L.find(x=>x.id===cySel);if(c)return{c,i:L.indexOf(c),n:L.length}}const i=Math.max(0,Math.min(L.length-1,L.length-1+(tkOff||0)));return{c:L[i],i,n:L.length}}
+function cyView(){const A=lang==='ar',L=cySorted().reverse(),cur=cyNow();
+ const head=`<div class="cd tape wide cyintro"><div class="rphead">${A?'دورات التكية':'Kitchen cycles'}</div><div class="hint">${A?'كل دورة إلها تاريخ بداية ونهاية بتحددهم انت. أيام الطبخ بتدخل لحالها بالدورة حسب تاريخها.':'Each cycle has a start and end date you choose. Cooking days fall into a cycle by their date.'}</div></div>`;
+ const cards=L.map(c=>{const ds=cyDays(c),pots=ds.reduce((n,d)=>n+(d.pots||0),0),on=cur&&cur.id===c.id;
+  return `<div class="cd tape wide cycard${on?' cur':''}" role="button" tabindex="0" data-cyc="${c.id}"><div class="cyt"><b>${esc(c.name||'')}</b>${on?`<u>${A?'الحالية':'Current'}</u>`:''}</div><div class="cyr">${esc(cyRange(c,A))}</div><div class="cys"><span><b>${ds.length}</b> ${A?'يوم طبخ':'cooking days'}</span><span><b>${pots}</b> ${A?'قدر':'pots'}</span></div></div>`}).join('');
+ const add=`<button class="cd tkaddc wide" data-cynew="1">+ ${A?'دورة جديدة':'New cycle'}</button>`;
+ const loose=L.length?tk.days.filter(d=>!cyOf(d.date)).length:0;
+ const note=loose?`<div class="hint cyloose">${A?`في ${loose} يوم طبخ برّا كل الدورات (تواريخهم قبل أو بين الدورات).`:`${loose} cooking day(s) fall outside every cycle.`}</div>`:'';
+ return head+add+cards+note}
+function cyEdit(id){const A=lang==='ar',L=cySorted(),orig=id?L.find(x=>x.id===id):null;
+ const last=L[L.length-1],td=ymd(new Date());
+ let df=td;if(last&&last.to&&last.to<td){const d=new Date(last.to+'T12:00:00');d.setDate(d.getDate()+1);df=ymd(d)}
+ const c=orig?clone(orig):{id:uid(),name:(A?'الدورة ':'Cycle ')+(L.length+1).toLocaleString(A?'ar-EG':'en'),from:df,to:''};
+ const s=sheet(`<h2>${orig?(A?'تعديل الدورة':'Edit cycle'):(A?'دورة جديدة':'New cycle')}</h2>
+  <label class="fld">${A?'اسم الدورة':'Name'}<input class="in" id="cyN" dir="auto" value="${esc(c.name||'')}"></label>
+  <div class="cm2"><label class="fld">${A?'من تاريخ':'From'}<input class="in" type="date" id="cyF" value="${esc(c.from||'')}"></label><label class="fld">${A?'لتاريخ':'To'}<input class="in" type="date" id="cyT" value="${esc(c.to||'')}"></label></div>
+  <div class="hint">${A?'إذا لسا ما بتعرف آخر يوم خلّي «لتاريخ» فاضي، والدورة بتضل شغّالة.':'Leave “To” empty if the cycle is still running.'}</div>
+  <div class="acts">${orig?`<button class="b dng" id="cyDel">${A?'حذف':'Delete'}</button>`:''}<button class="b" id="cyNo">${t('cancel')}</button><button class="b pri" id="cyOk">${t('save')}</button></div>`);
+ s.querySelector('#cyNo').onclick=closeSheet;
+ s.querySelector('#cyOk').onclick=()=>{const n=s.querySelector('#cyN').value.trim(),f=s.querySelector('#cyF').value,to=s.querySelector('#cyT').value;
+  if(!f){toast(A?'اختار تاريخ البداية':'Pick a start date');return}
+  if(to&&to<f){toast(A?'تاريخ النهاية قبل البداية':'End is before start');return}
+  let closed=null;
+  if(!orig){const op=cyList().find(x=>!x.to&&x.from<f);if(op){const d=new Date(f+'T12:00:00');d.setDate(d.getDate()-1);op.to=ymd(d);closed=op}}
+  const others=cyList().filter(x=>x.id!==c.id),hit=others.find(x=>f<=(x.to||'9999-12-31')&&(to||'9999-12-31')>=x.from);
+  if(hit){if(closed)closed.to='';toast((A?'التواريخ داخلة على ':'Dates overlap ')+'«'+(hit.name||'')+'»');return}
+  c.name=n||c.name;c.from=f;c.to=to||'';
+  if(orig)Object.assign(orig,c);else cyList().push(c);
+  tkSave();closeSheet();render();
+  if(closed)toast((A?'سكّرت «':'Closed “')+closed.name+(A?'» بتاريخ ':'” on ')+cyD(closed.to,A));
+  const pg=document.querySelector('body>.tkp.cyscr.open');if(pg&&orig)cyOpen(c.id,true)};
+ if(orig)s.querySelector('#cyDel').onclick=()=>{const ds=cyDays(orig).length;closeSheet();setTimeout(()=>{
+  const s2=sheet(`<h2>${A?'حذف «':'Delete “'}${esc(orig.name)}${A?'»؟':'”?'}</h2><div class="hint">${A?`أيام الطبخ (${ds}) ما بتنحذف، بتضل بالسجل. بس الدورة نفسها بتروح.`:`The ${ds} cooking days stay in the log; only the cycle is removed.`}</div><div class="acts"><button class="b" id="d0">${t('cancel')}</button><button class="b dng" id="d1">${A?'احذف الدورة':'Delete cycle'}</button></div>`);
+  s2.querySelector('#d0').onclick=closeSheet;s2.querySelector('#d1').onclick=()=>{tk.cycles=cyList().filter(x=>x.id!==orig.id);tkSave();closeSheet();const pg=document.querySelector('body>.tkp.cyscr.open');if(pg){pg.classList.remove('open');setTimeout(()=>pg.remove(),300)}render()}},300)}}
+function cyOpen(id,replace){const A=lang==='ar',c=cyList().find(x=>x.id===id);if(!c)return;
+ let w=replace?document.querySelector('body>.tkp.cyscr.open'):null;const fresh=!w;
+ if(fresh){w=document.createElement('div');w.className='tkp cyscr';document.body.appendChild(w)}w.dataset.id=c.id;
+ const ds=cyDays(c),st=tkStats(ds),cur=cyNow();
+ w.innerHTML=`<div class="tkbar"><button class="sbt" id="cyBack">${A?'‹ رجوع':'‹ Back'}</button><b>${esc(c.name)}</b><button class="sbt" id="cyEd">${A?'تعديل':'Edit'}</button></div><div class="tkb">
+  <div class="cyrange">${esc(cyRange(c,A))}${cur&&cur.id===c.id?` <u>${A?'الحالية':'Current'}</u>`:''}</div>
+  <div class="tkc"><div class="tkstat3" style="text-align:center"><div><b>${st.days}</b><span>${A?'يوم طبخ':'cooking days'}</span></div><div><b>${st.pots}</b><span>${A?'قدر':'pots'}</span></div><div><b>${st.camps.length}</b><span>${A?'مخيم':'camps'}</span></div></div></div>
+  ${st.days?`<button class="b pri cyshare" id="cyShare">${A?'مشاركة تقرير الدورة':'Share cycle report'}</button>`:''}
+  ${st.tot.length?`<div class="tkl">${A?'المواد المستخدمة':'Ingredients used'}</div><div class="tkc">${st.tot.map(x=>`<div class="tklog"><span>${esc(x.n)}</span><b>${q2(x.v)} ${esc(x.u)}</b></div>`).join('')}</div>`:''}
+  ${st.camps.length?`<div class="tkl">${A?'المخيمات':'Camps'}</div><div class="tkc">${st.camps.map(x=>`<div class="tklog"><span>${esc(x.n)}</span><b>${potsW(x.pots,A?'ar':'en')}</b></div>`).join('')}</div>`:''}
+  <div class="tkl">${A?'أيام الطبخ':'Cooking days'} (${ds.length})</div>
+  ${ds.length?`<div class="tkc">${ds.map(d=>`<button class="cyday" data-cyday="${d.id}"><span><b>${esc(t('wdL')[new Date(d.date+'T12:00:00').getDay()]+' '+cyD(d.date,A))}</b><i>${esc(tkParts(d).map(p=>p.dish).filter(Boolean).join(' + '))}</i></span><em>${potsW(d.pots||0,A?'ar':'en')}</em></button>`).join('')}</div>`:`<div class="hint">${A?'لسا ما في أيام طبخ بتواريخ هالدورة.':'No cooking days in this cycle yet.'}</div>`}
+ </div>`;
+ const close=()=>{w.classList.remove('open');setTimeout(()=>w.remove(),300)};
+ w.querySelector('#cyBack').onclick=close;
+ w.querySelector('#cyEd').onclick=()=>cyEdit(c.id);
+ const sh=w.querySelector('#cyShare');if(sh)sh.onclick=()=>{cySel=c.id;try{tkCycleReport()}finally{cySel=null}};
+ w.querySelectorAll('[data-cyday]').forEach(b=>b.onclick=()=>tkOpen(b.dataset.cyday));
+ if(fresh)requestAnimationFrame(()=>w.classList.add('open'))}
+document.addEventListener('click',e=>{
+ const cc=e.target.closest('[data-cyc]');if(cc){cyOpen(cc.dataset.cyc);return}
+ if(e.target.closest('[data-cynew]')){cyEdit(null);return}});
+function cyBanner(){const A=lang==='ar',c=cyNow();if(!c)return '';const ds=cyDays(c);
+ return `<div class="cd tape wide cybanner" role="button" tabindex="0" data-cyc="${c.id}"><span><i>${A?'الدورة الحالية':'Current cycle'}</i><b>${esc(c.name)}</b></span><span class="cybn"><b>${ds.length}</b> ${A?'يوم':'d'} · <b>${ds.reduce((n,d)=>n+(d.pots||0),0)}</b> ${A?'قدر':'pots'} ‹</span></div>`}
+
 function tkSave(){if(!S.set('tk',tk))$('#storeWarn').hidden=false}
 const q2=x=>String(Math.round((+x||0)*100)/100);
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1571,9 +1667,9 @@ function icsWeekly(c,hh,mm){const now=new Date();let dt=null;for(let k=0;k<8;k++
  const z=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),BY=['SU','MO','TU','WE','TH','FR','SA'],title=(lang==='ar'?'تكية: ':'Kitchen: ')+c.name;
  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pocket Notes//Camp//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:camp-'+c.id+'-'+Date.now()+'@pocket-notes','DTSTAMP:'+z,'DTSTART:'+loc(dt),'DTEND:'+loc(new Date(dt.getTime()+30*60000)),'RRULE:FREQ=WEEKLY;BYDAY='+c.days.slice().sort().map(d=>BY[d]).join(','),'SUMMARY:'+e(title),'DESCRIPTION:'+e([c.rep,c.phone].filter(Boolean).join(' - ')),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(title),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 function tkHome(){const A=lang==='ar',l=A?'ar':'en',q=norm(query.trim());
- const seg=`<div class="tkseg tkv"><button class="${tkView==='days'?'on':''}" data-tkv="days">${t('tkVDays')}</button><button class="${tkView==='camps'?'on':''}" data-tkv="camps">${t('tkVCamps')}</button><button class="${tkView==='report'?'on':''}" data-tkv="report">${t('tkVReport')}</button><button class="${tkView==='campaign'?'on':''}" data-tkv="campaign">${t('tkVCampaign')}</button></div>`;
+ const seg=`<div class="tkseg tkv"><button class="${tkView==='days'?'on':''}" data-tkv="days">${A?'السجل':'Log'}</button><button class="${tkView==='cycles'?'on':''}" data-tkv="cycles">${A?'الدورات':'Cycles'}</button><button class="${tkView==='camps'?'on':''}" data-tkv="camps">${t('tkVCamps')}</button><button class="${tkView==='report'?'on':''}" data-tkv="report">${t('tkVReport')}</button><button class="${tkView==='campaign'?'on':''}" data-tkv="campaign">${t('tkVCampaign')}</button></div>`;
  $('#info').innerHTML='';
- if(tkView==='report'){$('#grid').innerHTML=seg+tkReportView();return}
+ if(tkView==='cycles'){$('#grid').innerHTML=seg+cyView();return}if(tkView==='report'){$('#grid').innerHTML=seg+tkReportView();return}
  if(tkView==='campaign'){$('#grid').innerHTML=seg+campView();return}
  if(tkView==='camps'){const today=tkToday().map(c=>c.id),mk=ymd(new Date()).slice(0,7);let cs=tk.camps.slice();
   if(q)cs=cs.filter(c=>norm([c.name,c.rep,c.phone,String(c.phone||'').replace(/\s/g,'')].join(' ')).includes(q));
@@ -1586,7 +1682,7 @@ function tkHome(){const A=lang==='ar',l=A?'ar':'en',q=norm(query.trim());
  const todayCard=(!q&&tkOff===0&&tc.length)?`<div class="cd tape wide arx" role="button" tabindex="0" data-tkopen="1"><div class="lb">${t('tkTodayC')} · ${t('wdL')[new Date().getDay()]}</div><div class="big">${tc.map(c=>esc(c.name)).join('، ')}</div></div>`:'';
  const sum=q?'':`<div class="cd tape idx wide"><div class="lb">${t('tkMonth')}<span class="tknav"><button class="mini" data-tkm="-1" aria-label="prev">${A?'›':'‹'}</button><b>${(A?TKM:TKME)[m.md.getMonth()]} ${m.md.getFullYear()}</b><button class="mini" data-tkm="1" aria-label="next" ${tkOff>=0?'disabled':''}>${A?'‹':'›'}</button></span></div><div class="tkstat"><div><b>${m.days.length}</b><span>${t('tkDays')}</span></div><div><b>${m.pots}</b><span>${t('tkPots')}</span></div></div>${m.tot.map(x=>`<div class="row"><span>${esc(x.n)}</span><span>${q2(x.v)} ${esc(x.u)}</span></div>`).join('')}${m.days.length?`<div class="pact"><button class="mini" data-tks="1">${t('share')}</button></div>`:''}</div>`;
  if(q&&shown.length)$('#info').innerHTML=`<span class="info">${t('found',{n:shown.length})}</span>`;
- $('#grid').innerHTML=seg+todayCard+sum+(shown.length?shown.map(tkCard).join(''):(q?`<div class="empty"><b>${esc(t('none',{q:query.trim()}))}</b></div>`:`<div class="empty tape"><b>${t('tkEmptyT')}</b>${t('tkEmptyB')}</div>`))}
+ $('#grid').innerHTML=seg+todayCard+(q?'':cyBanner())+sum+(shown.length?shown.map(tkCard).join(''):(q?`<div class="empty"><b>${esc(t('none',{q:query.trim()}))}</b></div>`:`<div class="empty tape"><b>${t('tkEmptyT')}</b>${t('tkEmptyB')}</div>`))}
 function tkCampOpen(id){const orig=id?tk.camps.find(x=>x.id===id):null;const c=orig?clone(orig):campNew('');if(!Array.isArray(c.days))c.days=[];
  const A=lang==='ar',l=A?'ar':'en',order=A?[6,0,1,2,3,4,5]:[0,1,2,3,4,5,6];
  const w=document.createElement('div');w.className='tkp';
@@ -2123,8 +2219,8 @@ function tkReportView(){const A=lang==='ar',pd=tkPeriodDays(),st=tkStats(pd.days
  if(tkPer==='cycle'){const cf=tk.cycleFrom||'',ct=tk.cycleTo||'',custom=!!(cf&&ct);
   const pch=(k,lab,on)=>`<button class="tkpchip" data-cypreset="${k}" style="background:${on?'#0C447C':'#E6E4DC'};color:${on?'#fff':'#1F1F1F'}">${lab}</button>`;
   ctrl=`<div class="cd tape idx wide"><div class="cydates"><label>${A?'من':'From'}<input type="date" data-cyfrom value="${esc(cf||(pd.cycle?pd.cycle.from:''))}"></label><label>${A?'إلى':'To'}<input type="date" data-cyto value="${esc(ct||(pd.cycle?pd.cycle.to:''))}"></label></div>`
-   +`<div class="rpchips" style="margin:8px 0 0">${pch('auto',A?'دورة تلقائية':'Auto',!custom)}${pch('5',A?'آخر ٥':'Last 5')}${pch('7',A?'آخر ٧':'Last 7')}${pch('month',A?'الشهر':'Month')}</div>`
-   +(!custom?`<div class="rpchips" style="margin-top:6px;align-items:center"><button class="tkpchip" data-cylen="1" style="background:#E6E4DC">${A?'طول الدورة':'Length'}: ${tkCycleLen()} ${A?'يوم':'d'}</button><span class="tknav" style="margin-inline-start:auto"><button class="mini" data-tkm="-1" aria-label="prev">${A?'›':'‹'}</button><b style="font-size:12px">${esc(pd.label)}</b><button class="mini" data-tkm="1" aria-label="next" ${tkOff>=0?'disabled':''}>${A?'‹':'›'}</button></span></div>`:'')
+   +`<div class="rpchips" style="margin:8px 0 0">${pch('auto',cyList().length?(A?'دوراتي':'My cycles'):(A?'دورة تلقائية':'Auto'),!custom)}${pch('5',A?'آخر ٥':'Last 5')}${pch('7',A?'آخر ٧':'Last 7')}${pch('month',A?'الشهر':'Month')}</div>`
+   +(!custom?`<div class="rpchips" style="margin-top:6px;align-items:center">${cyList().length?`<button class="tkpchip" data-tkv="cycles" style="background:#E6E4DC">${A?'كل الدورات':'All cycles'} ›</button>`:`<button class="tkpchip" data-cylen="1" style="background:#E6E4DC">${A?'طول الدورة':'Length'}: ${tkCycleLen()} ${A?'يوم':'d'}</button>`}<span class="tknav" style="margin-inline-start:auto"><button class="mini" data-tkm="-1" aria-label="prev">${A?'›':'‹'}</button><b style="font-size:12px">${esc(pd.label)}</b><button class="mini" data-tkm="1" aria-label="next" ${tkOff>=0?'disabled':''}>${A?'‹':'›'}</button></span></div>`:'')
    +(pd.range?`<div style="text-align:center;font-size:12px;color:#6b6a64;margin-top:8px">${esc(pd.range)}</div>`:'')+`</div>`;
  }else if(tkPer==='month'){ctrl=`<div class="cd tape idx wide"><div class="lb"><span></span><span class="tknav"><button class="mini" data-tkm="-1" aria-label="prev">${A?'›':'‹'}</button><b>${esc(pd.label)}</b><button class="mini" data-tkm="1" aria-label="next" ${tkOff>=0?'disabled':''}>${A?'‹':'›'}</button></span></div></div>`}
  if(!st.days)return chips+ctrl+`<div class="empty tape"><b>${t('tkEmptyT')}</b>${A?'سجّل أيام التكية ليظهر الملخص.':'Record kitchen days to see the summary.'}</div>`;
@@ -2290,6 +2386,7 @@ function wrapC(c,text,maxW,lh){const words=String(text).split(/\s+/),out=[];let 
 /* ---------- cycle report (end of each cooking cycle, for the manager) ---------- */
 function tkCycleLen(){return Math.max(1,Math.round(+(tk.cycleLen||30)))}
 function tkCycleData(){const A=lang==='ar',L=tkCycleLen();
+ if(!(tk.cycleFrom&&tk.cycleTo)){const P=cyPick();if(P){const c=P.c,days=cyDays(c);return{label:c.name,range:cyRange(c,A),days,cycle:{n:P.i+1,total:P.n,from:c.from,to:c.to||(days[0]?days[0].date:c.from),len:days.length,name:c.name}}}}
  if(tk.cycleFrom&&tk.cycleTo){const f=tk.cycleFrom<=tk.cycleTo?tk.cycleFrom:tk.cycleTo,tt=tk.cycleFrom<=tk.cycleTo?tk.cycleTo:tk.cycleFrom;const dl=x=>x?tkDate(x,A?'ar':'en').replace(/ \d{4}$/,''):'';const days=tk.days.filter(d=>d.date>=f&&d.date<=tt);return{label:A?'فترة محدّدة':'Custom period',range:days.length?dl(f)+' ← '+dl(tt):'',days,cycle:{n:1,total:1,from:f,to:tt,custom:1,len:days.length}};}
  const asc=tk.days.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')||a.ts-b.ts);
  const total=Math.max(1,Math.ceil(asc.length/L)),idx=Math.max(0,Math.min(total-1,total-1+(tkOff||0)));
@@ -2828,7 +2925,7 @@ function mergeKey(k,rs){let R=null,Lc=null;try{R=JSON.parse(rs)}catch(e){return 
  let out=R,diff=false;
  if(k==='items'){const r=Array.isArray(R)?R:[],ids=new Set(r.map(i=>i.id)),extra=(Array.isArray(Lc)?Lc:[]).filter(i=>i&&i.id&&!ids.has(i.id)&&!(i.ex&&r.length));out=r.concat(extra);diff=extra.length>0}
  else if(k==='tk'){if(R&&Array.isArray(R.days)&&Lc&&Array.isArray(Lc.days)&&Lc.days.length){const ids=new Set(R.days.map(d=>d.id)),ed=Lc.days.filter(d=>!ids.has(d.id)),cn=new Set((R.camps||[]).map(c=>c.name)),ec=(Lc.camps||[]).filter(c=>!cn.has(c.name)),dn=new Set((R.dishes||[]).map(c=>c.name)),ex=(Lc.dishes||[]).filter(c=>!dn.has(c.name));
-   out=Object.assign({},R,{days:R.days.concat(ed),camps:(R.camps||[]).concat(ec),dishes:(R.dishes||[]).concat(ex)});diff=!!(ed.length||ec.length||ex.length)}}
+   const cyI=new Set((R.cycles||[]).map(c=>c.id)),ecy=(Lc.cycles||[]).filter(c=>!cyI.has(c.id));out=Object.assign({},R,{days:R.days.concat(ed),camps:(R.camps||[]).concat(ec),dishes:(R.dishes||[]).concat(ex),cycles:(R.cycles||[]).concat(ecy)});diff=!!(ed.length||ec.length||ex.length||ecy.length)}}
  else if(k==='camp'){if(R&&typeof R==='object'){const base=Object.assign({},R,Lc||{}),M=cmMerge(Lc||{},R);Object.assign(base,{info:M.info,cols:M.cols});CM_KEYS.forEach(x=>base[x]=M[x]);out=base;diff=JSON.stringify(cmShared(M))!==JSON.stringify(cmShared(cmMerge({},R)))}}
  else if(k==='files'){const r=Array.isArray(R)?R:[],m={};remoteFiles={};r.forEach(x=>{m[x.id]=x;remoteFiles[x.id]=x});(Array.isArray(Lc)?Lc:[]).forEach(x=>{if(x&&x.id&&(!m[x.id]||(x.ts||0)>(m[x.id].ts||0))){m[x.id]=x;diff=true}});out=Object.keys(m).map(i=>m[i])}
  rawSet(k,JSON.stringify(out));return diff}
