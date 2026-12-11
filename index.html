@@ -1031,6 +1031,51 @@ html body .dqsr #dq{height:46px;font-size:17px;border:0!important;box-shadow:non
 .dqx{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#ECE8DF;color:#4F5967;font-size:14px}
 .dqrow{margin:0 10px 8px}
 .frow .qrtm{margin-inline-start:auto}
+.stmath{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#4F5967}
+.stmath b{color:#1C2430;font-weight:700;font-variant-numeric:tabular-nums}
+.strow .stq small:first-child{font-size:11px;color:#646D79}
+.stsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.stsum>div{background:rgba(255,255,255,.7);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:2px}
+.stsum i{font-style:normal;font-size:12px;color:#646D79}
+.stsum b{font-size:15px!important;color:#1C2430!important;font-weight:700}
+.strep{width:100%;margin-top:8px;min-height:48px;background:#E3EDF8!important;color:#0C447C!important;font-weight:600}
+.stedit{min-width:36px!important;min-height:36px!important;padding:0!important;justify-content:center;color:#0C447C!important}
+.stedq{font-size:22px!important;font-weight:700;text-align:center}
+.stunit{font-size:14px;font-weight:500;color:#646D79}
+.stbig .stsum{margin-top:0}
+.stsum .lft b{font-size:20px!important;color:#27692C!important}
+.stbig.low .stsum .lft b,.stbig.out .stsum .lft b{color:#B3261E!important}
+.srhd{display:flex;align-items:baseline;justify-content:space-between;margin:14px 4px 6px;font-family:var(--ui)}
+.srhd span{font-size:15px;font-weight:700;color:#0C447C}
+.srhd i{font-style:normal;font-size:12px;color:#8A857B}
+.srlist{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #E7E2D7}
+.srow{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:8px 14px;border:0;border-bottom:1px solid #EFEBE3;background:#fff;text-align:start;font-family:var(--ui);color:#1C2430}
+.srow:last-child{border-bottom:0}
+button.srow:active{background:#F4F1EA}
+.srl{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.srl b{font-size:15px;font-weight:600}
+.srl i{font-style:normal;font-size:12px;color:#646D79;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srq{display:flex;align-items:baseline;gap:4px}
+.srq b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.srq small{font-size:12px;color:#646D79}
+.srch{color:#C2BDB2;font-size:16px}
+.srow.ed{flex-direction:column;align-items:stretch;gap:10px;background:#F7F9FC;padding:12px 14px}
+.sre1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sre1 b{font-size:15px}
+.sdchip{position:relative;display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;background:#E3EDF8;color:#0C447C;font-size:13px;font-weight:600;overflow:hidden}
+.sdchip input{position:absolute;inset:0;opacity:0;width:100%;height:100%;border:0}
+.sre2{display:flex;align-items:center;justify-content:center;gap:8px}
+.sstep{width:44px;height:44px;border-radius:50%;border:0;background:#ECE8DF;color:#1C2430;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center}
+.stq-in{width:110px;height:44px;border:1px solid #D8D2C6;border-radius:12px;background:#fff;text-align:center;font-size:20px;font-weight:700;font-family:var(--ui);color:#1C2430;font-variant-numeric:tabular-nums}
+.stq-in:focus{outline:none;border-color:#0C447C;box-shadow:0 0 0 3px rgba(12,68,124,.12)}
+.stq-in.bad{border-color:#B3261E}
+.sru{font-size:13px;color:#646D79;min-width:28px}
+.sre3{display:flex;align-items:center;gap:8px}
+.sre3 span{flex:1}
+.sdel{border:0;background:none;color:#B3261E;font-size:14px;font-weight:600;min-height:40px;padding:0 4px}
+.scan{border:0;background:none;color:#4F5967;font-size:15px;min-height:40px;padding:0 10px}
+.sok{border:0;background:#0C447C;color:#fff;font-size:15px;font-weight:600;min-height:40px;padding:0 20px;border-radius:999px}
+.sheet input[type=date].in{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;min-height:46px;text-align:start;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -1278,7 +1323,7 @@ document.addEventListener('click',e=>{const nb=e.target.closest('#bnav [data-nav
 let migrate=true;
 
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.classList.toggle('ar',lang==='ar');
- $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v57';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
+ $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v58';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
 function toggleLang(){lang=lang==='ar'?'en':'ar';S.set('lang',lang);applyLang();if(!$('#app').hidden)render();else lockText();}
 $('#langBtn').onclick=toggleLang;$('#lockLang').onclick=toggleLang;
 
@@ -3536,7 +3581,7 @@ function stCalc(it){const recs=stk().filter(r=>!r.del&&keyOf(r.n,r.u)===it.k).so
  const avg=ds.length?ds.reduce((a,b)=>a+b,0)/ds.length:0;
  const daysLeft=avg>0?Math.max(0,Math.floor(left/avg)):null;
  const lvl=left<=0?'out':(daysLeft!=null&&daysLeft<=2)?'low':'ok';
- return Object.assign({},it,{tracked:true,left,avg,daysLeft,lvl,from:from.date,recs})}
+ return Object.assign({},it,{tracked:true,left,avg,daysLeft,lvl,from:from.date,recs,tot:r2(base+inn),used:r2(used),cnt:last?r2(base):null,cntDate:last?last.date:'',inn:r2(inn)})}
 function stAll(){return stItems().map(stCalc)}
 function stWarn(){return stAll().filter(x=>x.tracked&&x.lvl!=='ok')}
 window.stWarn=stWarn;
@@ -3556,22 +3601,46 @@ window.stCard=function(){const all=stAll(),tr=all.filter(x=>x.tracked),ws=tr.fil
 function stOpen(replace){let w=replace?document.querySelector('body>.tkp.stscr.open'):null;const fresh=!w;
  if(fresh){w=document.createElement('div');w.className='tkp cyscr stscr';document.body.appendChild(w)}
  const all=stAll(),tr=all.filter(x=>x.tracked).sort((a,b)=>({out:0,low:1,ok:2}[a.lvl]-{out:0,low:1,ok:2}[b.lvl])||a.n.localeCompare(b.n,'ar')),un=all.filter(x=>!x.tracked),ws=tr.filter(x=>x.lvl!=='ok');
- const row=x=>{const pct=x.tracked&&x.avg>0?Math.max(4,Math.min(100,(x.daysLeft||0)/10*100)):x.tracked&&x.left>0?100:0;
-  return `<button class="strow ${x.tracked?x.lvl:'un'}" data-stitem="${esc(x.k)}"><span class="stn"><b>${esc(x.n)}</b><i>${esc(lvlText(x))}</i>${x.tracked?`<span class="stbar"><span style="width:${pct}%"></span></span>`:''}</span><span class="stq">${x.tracked?`<b>${esc(r2(x.left))}</b><small>${esc(x.u)}</small>`:'—'}</span></button>`};
+ const row=x=>{const pct=x.tracked&&x.tot>0?Math.max(x.left>0?3:0,Math.min(100,x.left/x.tot*100)):0;
+  return `<button class="strow ${x.tracked?x.lvl:'un'}" data-stitem="${esc(x.k)}"><span class="stn"><b>${esc(x.n)}</b>${x.tracked?`<span class="stmath"><span>${X('الأساسي','Stock')} <b>${esc(r2(x.tot))}</b></span><span>${X('استخدمنا','Used')} <b>${esc(r2(x.used))}</b></span></span><span class="stbar"><span style="width:${pct}%"></span></span>`:`<i>${esc(lvlText(x))}</i>`}</span><span class="stq">${x.tracked?`<small>${X('الباقي','Left')}</small><b>${esc(r2(x.left))}</b><small>${esc(x.u)}</small>`:'—'}</span></button>`};
  w.innerHTML=`<div class="tkbar"><button class="sbt" id="stBack">${A()?'‹ رجوع':'‹ Back'}</button><b>${X('المخزن','Storeroom')}</b><span style="width:60px"></span></div><div class="tkb">
   ${ws.length?`<div class="stalert">⚠️ ${esc(warnLine(ws))}</div>`:''}
-  <div class="stacts"><button class="b pri" id="stIn">+ ${X('استلام مواد','Receive items')}</button><button class="b" id="stSet">${X('جرد المخزن','Count stock')}</button></div>
+  <div class="stacts"><button class="b pri" id="stIn">+ ${X('استلام مواد','Receive items')}</button><button class="b" id="stSet">${X('جرد المخزن','Count stock')}</button></div>${tr.length?`<button class="b strep" id="stRep">📄 ${X('تقرير المخزن','Storeroom report')}</button>`:''}
   ${tr.length?`<div class="tkl">${X('الموجود هلأ','In stock now')}</div><div class="tkc stlist">${tr.map(row).join('')}</div>`:`<div class="hint sthint">${X('ابدأ بـ «استلام مواد» لما توصلك مواد من الجمعية، أو بـ «جرد المخزن» إذا بدك تكتب الموجود عندك هلأ. بعدها كل ما تسجّل طبخة، التطبيق بينقص لحاله.','Start with “Receive items” when supplies arrive, or “Count stock” to enter what you have now. After that, every cooking day you log is deducted automatically.')}</div>`}
   ${un.length&&tr.length?`<div class="tkl">${X('مواد ما بتتابعها بالمخزن','Items not tracked')}</div><div class="tkc stlist">${un.map(row).join('')}</div>`:''}
-  <p class="hint sthint">${X('الحساب: الموجود = آخر جرد + اللي استلمته بعده − اللي انطبخ بعده (من أيام التكية المسجلة).','How it works: in stock = last count + received since − used in logged cooking days since.')}</p>
+  <p class="hint sthint">${X('الأساسي = آخر جرد + اللي استلمته بعده. استخدمنا = اللي انطبخ بعده من أيام التكية المسجلة. الباقي = الأساسي − استخدمنا.','Stock = last count + received since. Used = cooked since, from logged days. Left = stock − used.')}</p>
  </div>`;
  const close=()=>{w.classList.remove('open');setTimeout(()=>w.remove(),300)};
  w.querySelector('#stBack').onclick=close;
  w.querySelector('#stIn').onclick=()=>stForm('in');
- w.querySelector('#stSet').onclick=()=>stForm('set');
+ w.querySelector('#stSet').onclick=()=>stForm('set');const rp=w.querySelector('#stRep');if(rp)rp.onclick=stReport;
  w.querySelectorAll('[data-stitem]').forEach(b=>b.onclick=()=>stItem(b.dataset.stitem));
  if(fresh)requestAnimationFrame(()=>w.classList.add('open'))}
 window.stOpen=stOpen;
+function stReportText(){const tr=stAll().filter(x=>x.tracked),Ar=A();const L=[X('تقرير المخزن','Storeroom report'),tkDate(ymd(new Date()),Ar?'ar':'en'),''];
+ tr.forEach(x=>{L.push('• '+x.n+' ('+x.u+')');L.push('   '+[x.cnt!=null?X('الجرد ','Count ')+r2(x.cnt):'',X('استلمنا ','Received ')+r2(x.inn),X('استخدمنا ','Used ')+r2(x.used),X('الباقي ','Left ')+r2(x.left)].filter(Boolean).join(' · ')+(x.lvl!=='ok'?' ⚠️':''))});
+ L.push('',X('الباقي = الجرد + استلمنا − استخدمنا','Left = count + received − used'));return L.join('\n')}
+function stReportCanvas(){const tr=stAll().filter(x=>x.tracked);if(!tr.length)return null;const Ar=A(),W=1080,P=56,RH=96,HH=70;
+ const H=P+150+HH+tr.length*RH+110;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ c.fillStyle='#F1EFE8';c.fillRect(0,0,W,H);try{c.direction=Ar?'rtl':'ltr'}catch(e){}
+ const sx=Ar?W-P:P;c.textAlign=Ar?'right':'left';
+ c.fillStyle='#0C447C';c.font='800 50px Cairo,sans-serif';c.fillText(X('تقرير المخزن','Storeroom report'),sx,P+52);
+ c.fillStyle='#6b6a64';c.font='500 28px Cairo,sans-serif';c.fillText(X('تكية · ','Kitchen · ')+tkDate(ymd(new Date()),Ar?'ar':'en'),sx,P+100);
+ // columns: name | count | received | used | left
+ const tw=W-P*2,cols=[.30,.17,.17,.17,.19],heads=[X('المادة','Item'),X('الجرد','Count'),X('استلمنا','Received'),X('استخدمنا','Used'),X('الباقي','Left')];
+ const xs=[];let acc=0;cols.forEach(f=>{const w=tw*f;xs.push(Ar?W-P-acc-w:P+acc);acc+=w});
+ let y=P+150;c.fillStyle='#0C447C';rr(c,P,y,tw,HH,16);c.fill();c.fillStyle='#fff';c.font='700 28px Cairo,sans-serif';
+ heads.forEach((h,i)=>{c.textAlign='center';c.fillText(h,xs[i]+tw*cols[i]/2,y+46)});y+=HH;
+ tr.forEach((x,ri)=>{const bad=x.lvl!=='ok';c.fillStyle=bad?'#FCE8E6':(ri%2?'#FFFFFF':'#F8F6F1');c.fillRect(P,y,tw,RH);
+  c.textAlign=Ar?'right':'left';c.fillStyle='#2C2C2A';c.font='700 30px Cairo,sans-serif';const nx=Ar?xs[0]+tw*cols[0]-18:xs[0]+18;c.fillText(x.n,nx,y+46);
+  c.fillStyle='#6b6a64';c.font='500 22px Cairo,sans-serif';c.fillText(x.u+(bad?'  ⚠️':''),nx,y+78);
+  const vals=[x.cnt!=null?r2(x.cnt):'—',r2(x.inn),r2(x.used),r2(x.left)];
+  vals.forEach((v,i)=>{c.textAlign='center';const last=i===3;c.fillStyle=last?(bad?'#B3261E':'#27692C'):'#2C2C2A';c.font=(last?'800 34px':'600 30px')+' Cairo,sans-serif';c.fillText(String(v),xs[i+1]+tw*cols[i+1]/2,y+60)});
+  c.fillStyle='#E4DED2';c.fillRect(P,y+RH-1,tw,1);y+=RH});
+ c.fillStyle='#E6F1FB';rr(c,P,y+24,tw,62,14);c.fill();c.fillStyle='#185FA5';c.font='600 26px Cairo,sans-serif';c.textAlign='center';
+ c.fillText(X('الباقي = الجرد + استلمنا − استخدمنا','Left = count + received − used'),W/2,y+64);return cv}
+function stReport(){if(!stAll().some(x=>x.tracked)){toast(X('لسا ما في مواد بالمخزن','No stock yet'));return}shareBoth(stReportText(),stReportCanvas,X('تقرير المخزن','Storeroom report'))}
+window.stReport=stReport;window.__stCanvas=stReportCanvas;window.__stText=stReportText;
 function stRefresh(){if(document.querySelector('body>.tkp.stscr.open'))stOpen(true);if(typeof render==='function'&&(tab===4||tab===8))render()}
 
 function stForm(kind,onlyKey){const all=stAll().filter(x=>!onlyKey||x.k===onlyKey),isSet=kind==='set',td=ymd(new Date());
@@ -3587,22 +3656,42 @@ function stForm(kind,onlyKey){const all=stAll().filter(x=>!onlyKey||x.k===onlyKe
   s.querySelectorAll('[data-i]').forEach(inp=>{const raw=inp.value.trim();if(raw==='')return;const q=num(raw);if(!isSet&&q<=0)return;const x=all[+inp.dataset.i];stk().push({id:uid(),ts:now+n,date,n:x.n,u:x.u,q:r2(q),kind:isSet?'set':'in',note:note.trim()});n++});
   const nn=s.querySelector('#stNn');if(nn&&nn.value.trim()){const q=num(s.querySelector('#stNq').value);if(q>0||isSet){stk().push({id:uid(),ts:now+n,date,n:nn.value.trim(),u:(s.querySelector('#stNu').value.trim()||X('كجم','kg')),q:r2(q),kind:isSet?'set':'in',note:note.trim()});n++}}
   if(!n){toast(X('ما كتبت ولا كمية','No quantities entered'));return}
-  tkSave();closeSheet();toast(isSet?X('انحفظ الجرد','Count saved'):X('انحفظ الاستلام','Saved'));stRefresh()};
+  tkSave();closeSheet();stRefresh();
+  if(isSet)setTimeout(()=>{const q=sheet(`<h2>${X('انحفظ الجرد ✓','Count saved ✓')}</h2><p class="hint">${X('بدك تبعت تقرير المخزن هلأ؟ فيه الجرد واللي استلمته واللي استخدمته والباقي لكل مادة.','Send the storeroom report now?')}</p><div class="acts"><button class="b" id="rLater">${X('بعدين','Later')}</button><button class="b pri" id="rNow">📄 ${X('ابعت التقرير','Send report')}</button></div>`);q.querySelector('#rLater').onclick=closeSheet;q.querySelector('#rNow').onclick=()=>{closeSheet();setTimeout(stReport,240)}},260);
+  else toast(X('انحفظ الاستلام','Saved'))};
  const f=s.querySelector('[data-i]');if(f&&onlyKey)setTimeout(()=>f.focus(),300)}
 
-function stItem(k){const x=stAll().find(i=>i.k===k);if(!x)return;
- const recs=(x.recs||[]).slice().reverse().slice(0,30);
- const s=sheet(`<h2>${esc(x.n)}</h2>
-  ${x.tracked?`<div class="stbig ${x.lvl}"><b>${esc(fmtQ(x.left,x.u))}</b><span>${esc(lvlText(x))}${x.avg?X(' · بالمعدل '+fmtQ(x.avg,x.u)+' كل يوم طبخ',' · avg '+fmtQ(x.avg,x.u)+' per cooking day'):''}</span></div>`:`<p class="hint">${X('هالمادة لسا ما بتتابعها بالمخزن.','This item is not tracked yet.')}</p>`}
+function stItem(k){const s=sheet('<div class="stit"></div>');let edId=null;
+ function saveEdit(r,row){const qi=row.querySelector('.stq-in'),di=row.querySelector('.stdate-in'),raw=qi.value.trim(),q=num(raw);
+  if(raw===''||(r.kind!=='set'&&q<=0)){qi.classList.add('bad');qi.focus();return}
+  const date=(di&&di.value)||r.date;
+  if(r2(q)===r2(r.q)&&date===r.date){edId=null;paint();return}
+  const ots=r.ts;stk().push(Object.assign({},r,{id:uid(),q:r2(q),date,ts:date===r.date?ots:Date.now()}));r.del=1;r.ts=Date.now();
+  tkSave();edId=null;stRefresh();paint();toast(X('انحفظ ✓','Saved ✓'))}
+ function paint(){const x=stAll().find(i=>i.k===k);if(!x){closeSheet();return}
+  const recs=(x.recs||[]).slice().reverse().slice(0,30),Ar=A();
+  const recRow=r=>{const lab=r.kind==='set'?X('جرد','Count'):X('استلام','Received');
+   if(r.id!==edId)return `<button type="button" class="srow" data-r="${r.id}"><span class="srl"><b>${lab}</b><i>${esc(tkDate(r.date,Ar?'ar':'en'))}${r.note?' · '+esc(r.note):''}</i></span><span class="srq"><b dir="ltr">${r.kind==='set'?'':'+'}${esc(r2(r.q))}</b><small>${esc(r.u)}</small></span><span class="srch" aria-hidden="true">${Ar?'‹':'›'}</span></button>`;
+   return `<div class="srow ed" data-e="${r.id}"><div class="sre1"><b>${lab}</b><label class="sdchip">${esc(tkDate(r.date,Ar?'ar':'en'))}<input type="date" class="stdate-in" value="${esc(r.date)}" max="${ymd(new Date())}" aria-label="${X('التاريخ','Date')}"></label></div>
+    <div class="sre2"><button type="button" class="sstep" data-st="-1" aria-label="${X('أقل','Less')}">−</button><input class="stq-in" inputmode="decimal" value="${esc(r2(r.q))}" aria-label="${X('الكمية','Quantity')}"><button type="button" class="sstep" data-st="1" aria-label="${X('أكثر','More')}">+</button><span class="sru">${esc(r.u)}</span></div>
+    <div class="sre3"><button type="button" class="sdel">${X('حذف','Delete')}</button><span></span><button type="button" class="scan">${X('إلغاء','Cancel')}</button><button type="button" class="sok">${X('حفظ','Save')}</button></div></div>`};
+  s.innerHTML=`<h2>${esc(x.n)} <small class="stunit">${esc(x.u)}</small></h2>
+  ${x.tracked?`<div class="stbig ${x.lvl}"><div class="stsum"><div><i>${X('الأساسي','Stock')}</i><b>${esc(r2(x.tot))}</b></div><div><i>${X('استخدمنا','Used')}</i><b>− ${esc(r2(x.used))}</b></div><div class="lft"><i>${X('الباقي','Left')}</i><b>${esc(r2(x.left))}</b></div></div></div>`:`<p class="hint">${X('هالمادة لسا ما بتتابعها بالمخزن.','This item is not tracked yet.')}</p>`}
   <div class="acts"><button class="b pri" id="sIn">+ ${X('استلام','Receive')}</button><button class="b" id="sSet">${X('جرد','Count')}</button></div>
-  ${recs.length?`<div class="rphead">${X('السجل','History')}</div><div class="tkc">${recs.map(r=>`<div class="tklog strec"><span><b>${r.kind==='set'?X('جرد','Count'):X('استلام','Received')}</b> · ${esc(tkDate(r.date,A()?'ar':'en'))}${r.note?`<i>${esc(r.note)}</i>`:''}</span><span><b dir="ltr">${r.kind==='set'?'= ':'+ '}${esc(r2(r.q))}</b> <small>${esc(r.u)}</small><button class="mini stdel" data-del="${r.id}" aria-label="${X('حذف','Delete')}">✕</button></span></div>`).join('')}</div>`:''}
-  <button class="b" id="sC">${t('close')}</button>`);
- s.querySelector('#sC').onclick=closeSheet;
- s.querySelector('#sIn').onclick=()=>{closeSheet();setTimeout(()=>stForm('in',k),240)};
- s.querySelector('#sSet').onclick=()=>{closeSheet();setTimeout(()=>stForm('set',k),240)};
- s.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const r=stk().find(y=>y.id===b.dataset.del);if(!r)return;
-  confirmSheet(X('حذف من السجل','Delete entry'),X('رح ينحذف هالسطر ويتغير حساب الموجود.','This entry will be removed and the stock recalculated.'),X('احذف','Delete'),()=>{r.del=1;r.ts=Date.now();tkSave();stRefresh()})})}
-
+  ${recs.length?`<div class="srhd"><span>${X('السجل','History')}</span><i>${X('اكبس على أي سطر لتعديله','Tap a line to edit')}</i></div><div class="srlist">${recs.map(recRow).join('')}</div>`:''}
+  <button class="b" id="sC">${t('close')}</button>`;
+  s.querySelector('#sC').onclick=closeSheet;
+  s.querySelector('#sIn').onclick=()=>{closeSheet();setTimeout(()=>stForm('in',k),240)};
+  s.querySelector('#sSet').onclick=()=>{closeSheet();setTimeout(()=>stForm('set',k),240)};
+  s.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{edId=b.dataset.r;paint();const qi=s.querySelector('.stq-in');if(qi){qi.focus();try{qi.select()}catch(e){}}});
+  const row=s.querySelector('[data-e]');if(row){const r=stk().find(y=>y.id===row.dataset.e),qi=row.querySelector('.stq-in'),di=row.querySelector('.stdate-in');
+   row.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const v=Math.max(0,r2(num(qi.value)+(+b.dataset.st)));qi.value=v;qi.classList.remove('bad')});
+   qi.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveEdit(r,row)}});
+   di.addEventListener('change',()=>{row.querySelector('.sdchip').firstChild.textContent=tkDate(di.value||r.date,Ar?'ar':'en')});
+   row.querySelector('.sok').onclick=()=>saveEdit(r,row);
+   row.querySelector('.scan').onclick=()=>{edId=null;paint()};
+   row.querySelector('.sdel').onclick=()=>confirmSheet(X('حذف من السجل','Delete entry'),X('رح ينحذف هالسطر ويتغير حساب الموجود.','This entry will be removed and the stock recalculated.'),X('احذف','Delete'),()=>{r.del=1;r.ts=Date.now();tkSave();stRefresh();setTimeout(()=>stItem(k),240)})}}
+ paint()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-stock]');if(!b)return;e.preventDefault();e.stopPropagation();stOpen()},true);
 
 // تنبيه بشاشة «اليوم»
