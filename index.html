@@ -1076,6 +1076,18 @@ button.srow:active{background:#F4F1EA}
 .scan{border:0;background:none;color:#4F5967;font-size:15px;min-height:40px;padding:0 10px}
 .sok{border:0;background:#0C447C;color:#fff;font-size:15px;font-weight:600;min-height:40px;padding:0 20px;border-radius:999px}
 .sheet input[type=date].in{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;min-height:46px;text-align:start;box-sizing:border-box}
+.stsum.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stsum.s4 b{font-size:14px!important}
+.stcyc{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E7E2D7;border-radius:14px;padding:6px;margin-top:12px;font-family:var(--ui)}
+.stcyc>div{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column}
+.stcyc b{font-size:16px;color:#1C2430}
+.stcyc i{font-style:normal;font-size:12px;color:#646D79}
+.stcn{width:44px;height:44px;border-radius:12px;border:0;background:#F4F1EA;color:#0C447C;font-size:20px;flex:none}
+.stcn[disabled]{opacity:.3}
+.stfix{display:flex;flex-direction:column;gap:6px;background:#FFF6E5;border:1px solid #F2D9A6;border-radius:14px;padding:12px 14px;margin-top:12px;font-family:var(--ui)}
+.stfix b{font-size:15px;color:#7A4208}
+.stfix span{font-size:14px;line-height:1.6;color:#5C4A2A}
+.stfix .b{margin-top:4px;min-height:46px}
 </style>
 </head>
 <body>
@@ -1323,7 +1335,7 @@ document.addEventListener('click',e=>{const nb=e.target.closest('#bnav [data-nav
 let migrate=true;
 
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.classList.toggle('ar',lang==='ar');
- $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v58';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
+ $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v59';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
 function toggleLang(){lang=lang==='ar'?'en':'ar';S.set('lang',lang);applyLang();if(!$('#app').hidden)render();else lockText();}
 $('#langBtn').onclick=toggleLang;$('#lockLang').onclick=toggleLang;
 
@@ -3570,18 +3582,42 @@ function stItems(){const m={};
  (tk.dishes||[]).forEach(ds=>(ds.ings||[]).forEach(i=>{const k=keyOf(i.n,i.u);if(i.n&&!m[k])m[k]={k,n:String(i.n).trim(),u:String(i.u||'').trim()}}));
  stk().filter(r=>!r.del).forEach(r=>{const k=keyOf(r.n,r.u);if(!m[k])m[k]={k,n:String(r.n).trim(),u:String(r.u||'').trim()}});
  return Object.keys(m).map(k=>m[k])}
-function stCalc(it){const recs=stk().filter(r=>!r.del&&keyOf(r.n,r.u)===it.k).sort((a,b)=>a.date.localeCompare(b.date)||(a.ts||0)-(b.ts||0));
- if(!recs.length)return Object.assign({},it,{tracked:false});
- const sets=recs.filter(r=>r.kind==='set'),last=sets[sets.length-1];
- let base=0,inn=0,used=0,from;
- if(last){base=+last.q||0;from=last;recs.forEach(r=>{if(r.kind==='in'&&after(r,last))inn+=+r.q||0});tk.days.forEach(d=>{if(after(d,last))used+=usedOn(d,it.k)})}
- else{from=recs[0];recs.forEach(r=>{if(r.kind==='in')inn+=+r.q||0});tk.days.forEach(d=>{if(d.date>=from.date)used+=usedOn(d,it.k)})}
- const left=Math.max(0,r2(base+inn-used));
+const sod=d=>new Date(d+'T00:00:00').getTime();
+const dayBefore=d=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-1);return ymd(x)};
+let stCyc=null; // الدورة المختارة بالمخزن (null = الحالية)
+function stPeriod(){const cs=(typeof cySorted==='function')?cySorted():[];let c=null;
+ if(stCyc)c=cs.find(x=>x.id===stCyc)||null;
+ if(!c)c=(typeof cyNow==='function'&&cyNow())||cs[cs.length-1]||null;
+ if(!c)return{c:null,from:null,to:null,i:-1,n:0};
+ const i=cs.indexOf(c);return{c,from:c.from,to:c.to||null,i,n:cs.length}}
+function calcR(it,from,to){const recs=stk().filter(r=>!r.del&&keyOf(r.n,r.u)===it.k).sort((a,b)=>a.date.localeCompare(b.date)||(a.ts||0)-(b.ts||0));
+ const inR=x=>(!from||x.date>=from)&&(!to||x.date<=to);
+ const rr0=recs.filter(r=>(!to||r.date<=to));
+ if(!rr0.length&&!from)return{tracked:false,recs};
+ let start=0,carried=0,cnt=null,inn=0,used=0;
+ if(from){const pv=calcR(it,null,dayBefore(from));carried=pv.tracked?pv.left:0}
+ const sets=recs.filter(r=>r.kind==='set'&&inR(r)),last=sets[sets.length-1];
+ if(last){cnt=+last.q||0;start=cnt;recs.forEach(r=>{if(r.kind==='in'&&inR(r)&&after(r,last))inn+=+r.q||0});tk.days.forEach(d=>{if(inR(d)&&after(d,last))used+=usedOn(d,it.k)})}
+ else{start=carried;recs.forEach(r=>{if(r.kind==='in'&&inR(r))inn+=+r.q||0});
+  const first=from?null:recs[0];tk.days.forEach(d=>{if(inR(d)&&(!first||d.date>=first.date))used+=usedOn(d,it.k)})}
+ const tracked=!!(rr0.length);
+ return{tracked,recs,start:r2(start),carried:r2(carried),cnt:cnt==null?null:r2(cnt),cntDate:last?last.date:'',inn:r2(inn),used:r2(used),left:Math.max(0,r2(start+inn-used)),tot:r2(start+inn)}}
+function stCalc(it){const P=stPeriod(),R=calcR(it,P.from,P.to);if(!R.tracked)return Object.assign({},it,{tracked:false,recs:R.recs});
  const ds=tk.days.slice().sort(tkSort).map(d=>usedOn(d,it.k)).filter(v=>v>0).slice(0,5);
  const avg=ds.length?ds.reduce((a,b)=>a+b,0)/ds.length:0;
- const daysLeft=avg>0?Math.max(0,Math.floor(left/avg)):null;
- const lvl=left<=0?'out':(daysLeft!=null&&daysLeft<=2)?'low':'ok';
- return Object.assign({},it,{tracked:true,left,avg,daysLeft,lvl,from:from.date,recs,tot:r2(base+inn),used:r2(used),cnt:last?r2(base):null,cntDate:last?last.date:'',inn:r2(inn)})}
+ const daysLeft=avg>0?Math.max(0,Math.floor(R.left/avg)):null;
+ const cur=!P.c||!stCyc||(typeof cyNow==='function'&&cyNow()&&cyNow().id===P.c.id);
+ const lvl=!cur?'ok':R.left<=0?'out':(daysLeft!=null&&daysLeft<=2)?'low':'ok';
+ return Object.assign({},it,R,{tracked:true,avg,daysLeft,lvl})}
+// جرد انحفظ بعد طبخات بنفس الدورة → غالباً هو كميات بداية الدورة
+function stLateSets(){const P=stPeriod();const sets=stk().filter(r=>!r.del&&r.kind==='set'&&(!P.from||r.date>=P.from)&&(!P.to||r.date<=P.to));
+ const out=[];sets.forEach(r=>{const before=tk.days.filter(d=>(!P.from||d.date>=P.from)&&!after(d,r)&&usedOn(d,keyOf(r.n,r.u))>0);if(before.length)out.push({r,before})});return out}
+function stFixLate(){const P=stPeriod(),L=stLateSets();if(!L.length)return;
+ const first=L.reduce((m,x)=>{x.before.forEach(d=>{if(!m||d.date<m)m=d.date});return m},null);
+ const date=P.from||first;
+ const dates=new Set(L.map(x=>x.r.date));const all=stk().filter(r=>!r.del&&r.kind==='set'&&dates.has(r.date)&&(!P.from||r.date>=P.from)&&(!P.to||r.date<=P.to)).map(r=>({r}));
+ all.forEach(({r})=>{stk().push(Object.assign({},r,{id:uid(),kind:'in',date,ts:sod(date),note:r.note||X('مواد بداية الدورة','Cycle start stock')}));r.del=1;r.ts=Date.now()});
+ tkSave();toast(X('تمام، انحسبت كمواد بداية الدورة ✓','Done ✓'));stRefresh()}
 function stAll(){return stItems().map(stCalc)}
 function stWarn(){return stAll().filter(x=>x.tracked&&x.lvl!=='ok')}
 window.stWarn=stWarn;
@@ -3601,44 +3637,49 @@ window.stCard=function(){const all=stAll(),tr=all.filter(x=>x.tracked),ws=tr.fil
 function stOpen(replace){let w=replace?document.querySelector('body>.tkp.stscr.open'):null;const fresh=!w;
  if(fresh){w=document.createElement('div');w.className='tkp cyscr stscr';document.body.appendChild(w)}
  const all=stAll(),tr=all.filter(x=>x.tracked).sort((a,b)=>({out:0,low:1,ok:2}[a.lvl]-{out:0,low:1,ok:2}[b.lvl])||a.n.localeCompare(b.n,'ar')),un=all.filter(x=>!x.tracked),ws=tr.filter(x=>x.lvl!=='ok');
+ const P=stPeriod(),late=stLateSets();
  const row=x=>{const pct=x.tracked&&x.tot>0?Math.max(x.left>0?3:0,Math.min(100,x.left/x.tot*100)):0;
-  return `<button class="strow ${x.tracked?x.lvl:'un'}" data-stitem="${esc(x.k)}"><span class="stn"><b>${esc(x.n)}</b>${x.tracked?`<span class="stmath"><span>${X('الأساسي','Stock')} <b>${esc(r2(x.tot))}</b></span><span>${X('استخدمنا','Used')} <b>${esc(r2(x.used))}</b></span></span><span class="stbar"><span style="width:${pct}%"></span></span>`:`<i>${esc(lvlText(x))}</i>`}</span><span class="stq">${x.tracked?`<small>${X('الباقي','Left')}</small><b>${esc(r2(x.left))}</b><small>${esc(x.u)}</small>`:'—'}</span></button>`};
+  return `<button class="strow ${x.tracked?x.lvl:'un'}" data-stitem="${esc(x.k)}"><span class="stn"><b>${esc(x.n)}</b>${x.tracked?`<span class="stmath">${x.cnt!=null?`<span>${X('جرد','Count')} <b>${esc(x.cnt)}</b></span>`:(x.carried>0?`<span>${X('مرحّل','Carried')} <b>${esc(x.carried)}</b></span>`:'')}<span>${X('استلمنا','Received')} <b>${esc(x.inn)}</b></span><span>${X('استخدمنا','Used')} <b>${esc(x.used)}</b></span></span><span class="stbar"><span style="width:${pct}%"></span></span>`:`<i>${esc(lvlText(x))}</i>`}</span><span class="stq">${x.tracked?`<small>${X('الباقي','Left')}</small><b>${esc(r2(x.left))}</b><small>${esc(x.u)}</small>`:'—'}</span></button>`};
  w.innerHTML=`<div class="tkbar"><button class="sbt" id="stBack">${A()?'‹ رجوع':'‹ Back'}</button><b>${X('المخزن','Storeroom')}</b><span style="width:60px"></span></div><div class="tkb">
+  ${P.c?`<div class="stcyc"><button class="stcn" data-cy="-1" ${P.i<=0?'disabled':''} aria-label="${X('الدورة السابقة','Previous cycle')}">${A()?'›':'‹'}</button><div><b>${esc(P.c.name||X('الدورة','Cycle'))}</b><i>${esc(cyRange(P.c,A()))}${(typeof cyNow==='function'&&cyNow()&&cyNow().id===P.c.id)?' · '+X('الحالية','current'):''}</i></div><button class="stcn" data-cy="1" ${P.i>=P.n-1?'disabled':''} aria-label="${X('الدورة الجاية','Next cycle')}">${A()?'‹':'›'}</button></div>`:`<p class="hint sthint" style="margin-top:12px">${X('ما في دورات محددة، فالحساب من أول ما سجّلت. حدد دوراتك من «الدورات» بالتكية، وبيصير المخزن يحسب كل دورة لحالها.','No cycles set, so this counts from your first entry. Add cycles in the kitchen tab to track each one.')}</p>`}
+  ${late.length?`<div class="stfix"><b>${X('في جرد انسجل بعد طبخات بنفس الدورة','A count was saved after cooking days in this cycle')}</b><span>${X('الطبخات اللي قبله ('+[...new Set(late.flatMap(x=>x.before.map(d=>cyD(d.date,true))))].join('، ')+') ما انحسبت. إذا هاي الكميات اللي نزّلتها الجمعية للدورة، اكبس الزر وبتنحسب من بداية الدورة.','Cooking days before it were not deducted. If these are the cycle’s delivered amounts, tap below.')}</span><button class="b pri" id="stFix">${X('احسبها كمواد بداية الدورة','Count them from the cycle start')}</button></div>`:''}
   ${ws.length?`<div class="stalert">⚠️ ${esc(warnLine(ws))}</div>`:''}
   <div class="stacts"><button class="b pri" id="stIn">+ ${X('استلام مواد','Receive items')}</button><button class="b" id="stSet">${X('جرد المخزن','Count stock')}</button></div>${tr.length?`<button class="b strep" id="stRep">📄 ${X('تقرير المخزن','Storeroom report')}</button>`:''}
   ${tr.length?`<div class="tkl">${X('الموجود هلأ','In stock now')}</div><div class="tkc stlist">${tr.map(row).join('')}</div>`:`<div class="hint sthint">${X('ابدأ بـ «استلام مواد» لما توصلك مواد من الجمعية، أو بـ «جرد المخزن» إذا بدك تكتب الموجود عندك هلأ. بعدها كل ما تسجّل طبخة، التطبيق بينقص لحاله.','Start with “Receive items” when supplies arrive, or “Count stock” to enter what you have now. After that, every cooking day you log is deducted automatically.')}</div>`}
   ${un.length&&tr.length?`<div class="tkl">${X('مواد ما بتتابعها بالمخزن','Items not tracked')}</div><div class="tkc stlist">${un.map(row).join('')}</div>`:''}
-  <p class="hint sthint">${X('الأساسي = آخر جرد + اللي استلمته بعده. استخدمنا = اللي انطبخ بعده من أيام التكية المسجلة. الباقي = الأساسي − استخدمنا.','Stock = last count + received since. Used = cooked since, from logged days. Left = stock − used.')}</p>
+  <p class="hint sthint">${X('كل دورة لحالها: مرحّل (الباقي من الدورة الماضية) + استلمنا بهالدورة − استخدمنا بطبخات الدورة = الباقي. وإذا عملت جرد، الحساب بيبلش من الجرد.','Each cycle: carried + received − used = left. A count resets the start.')}</p>
  </div>`;
  const close=()=>{w.classList.remove('open');setTimeout(()=>w.remove(),300)};
- w.querySelector('#stBack').onclick=close;
+ w.querySelector('#stBack').onclick=()=>{stCyc=null;close()};
  w.querySelector('#stIn').onclick=()=>stForm('in');
  w.querySelector('#stSet').onclick=()=>stForm('set');const rp=w.querySelector('#stRep');if(rp)rp.onclick=stReport;
  w.querySelectorAll('[data-stitem]').forEach(b=>b.onclick=()=>stItem(b.dataset.stitem));
+ w.querySelectorAll('[data-cy]').forEach(b=>b.onclick=()=>{const cs=cySorted(),j=P.i+(+b.dataset.cy);if(cs[j]){stCyc=cs[j].id;stOpen(true)}});
+ const fx=w.querySelector('#stFix');if(fx)fx.onclick=stFixLate;
  if(fresh)requestAnimationFrame(()=>w.classList.add('open'))}
 window.stOpen=stOpen;
-function stReportText(){const tr=stAll().filter(x=>x.tracked),Ar=A();const L=[X('تقرير المخزن','Storeroom report'),tkDate(ymd(new Date()),Ar?'ar':'en'),''];
- tr.forEach(x=>{L.push('• '+x.n+' ('+x.u+')');L.push('   '+[x.cnt!=null?X('الجرد ','Count ')+r2(x.cnt):'',X('استلمنا ','Received ')+r2(x.inn),X('استخدمنا ','Used ')+r2(x.used),X('الباقي ','Left ')+r2(x.left)].filter(Boolean).join(' · ')+(x.lvl!=='ok'?' ⚠️':''))});
- L.push('',X('الباقي = الجرد + استلمنا − استخدمنا','Left = count + received − used'));return L.join('\n')}
+function stReportText(){const tr=stAll().filter(x=>x.tracked),Ar=A(),P=stPeriod();const L=[X('تقرير المخزن','Storeroom report'),P.c?(P.c.name||'')+' · '+cyRange(P.c,Ar):tkDate(ymd(new Date()),Ar?'ar':'en'),''];
+ tr.forEach(x=>{L.push('• '+x.n+' ('+x.u+')');L.push('   '+[x.cnt!=null?X('جرد ','Count ')+r2(x.cnt):X('مرحّل ','Carried ')+r2(x.carried),X('استلمنا ','Received ')+r2(x.inn),X('استخدمنا ','Used ')+r2(x.used),X('الباقي ','Left ')+r2(x.left)].filter(Boolean).join(' · ')+(x.lvl!=='ok'?' ⚠️':''))});
+ L.push('',X('الباقي = البداية (مرحّل أو جرد) + استلمنا − استخدمنا','Left = start (carried or count) + received − used'));return L.join('\n')}
 function stReportCanvas(){const tr=stAll().filter(x=>x.tracked);if(!tr.length)return null;const Ar=A(),W=1080,P=56,RH=96,HH=70;
  const H=P+150+HH+tr.length*RH+110;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
  c.fillStyle='#F1EFE8';c.fillRect(0,0,W,H);try{c.direction=Ar?'rtl':'ltr'}catch(e){}
  const sx=Ar?W-P:P;c.textAlign=Ar?'right':'left';
  c.fillStyle='#0C447C';c.font='800 50px Cairo,sans-serif';c.fillText(X('تقرير المخزن','Storeroom report'),sx,P+52);
- c.fillStyle='#6b6a64';c.font='500 28px Cairo,sans-serif';c.fillText(X('تكية · ','Kitchen · ')+tkDate(ymd(new Date()),Ar?'ar':'en'),sx,P+100);
+ c.fillStyle='#6b6a64';c.font='500 28px Cairo,sans-serif';const PP=stPeriod();c.fillText(PP.c?(PP.c.name||'')+' · '+cyRange(PP.c,Ar):X('تكية · ','Kitchen · ')+tkDate(ymd(new Date()),Ar?'ar':'en'),sx,P+100);
  // columns: name | count | received | used | left
- const tw=W-P*2,cols=[.30,.17,.17,.17,.19],heads=[X('المادة','Item'),X('الجرد','Count'),X('استلمنا','Received'),X('استخدمنا','Used'),X('الباقي','Left')];
+ const tw=W-P*2,cols=[.30,.17,.17,.17,.19],heads=[X('المادة','Item'),X('البداية','Start'),X('استلمنا','Received'),X('استخدمنا','Used'),X('الباقي','Left')];
  const xs=[];let acc=0;cols.forEach(f=>{const w=tw*f;xs.push(Ar?W-P-acc-w:P+acc);acc+=w});
  let y=P+150;c.fillStyle='#0C447C';rr(c,P,y,tw,HH,16);c.fill();c.fillStyle='#fff';c.font='700 28px Cairo,sans-serif';
  heads.forEach((h,i)=>{c.textAlign='center';c.fillText(h,xs[i]+tw*cols[i]/2,y+46)});y+=HH;
  tr.forEach((x,ri)=>{const bad=x.lvl!=='ok';c.fillStyle=bad?'#FCE8E6':(ri%2?'#FFFFFF':'#F8F6F1');c.fillRect(P,y,tw,RH);
   c.textAlign=Ar?'right':'left';c.fillStyle='#2C2C2A';c.font='700 30px Cairo,sans-serif';const nx=Ar?xs[0]+tw*cols[0]-18:xs[0]+18;c.fillText(x.n,nx,y+46);
   c.fillStyle='#6b6a64';c.font='500 22px Cairo,sans-serif';c.fillText(x.u+(bad?'  ⚠️':''),nx,y+78);
-  const vals=[x.cnt!=null?r2(x.cnt):'—',r2(x.inn),r2(x.used),r2(x.left)];
+  const vals=[x.cnt!=null?r2(x.cnt):r2(x.carried),r2(x.inn),r2(x.used),r2(x.left)];
   vals.forEach((v,i)=>{c.textAlign='center';const last=i===3;c.fillStyle=last?(bad?'#B3261E':'#27692C'):'#2C2C2A';c.font=(last?'800 34px':'600 30px')+' Cairo,sans-serif';c.fillText(String(v),xs[i+1]+tw*cols[i+1]/2,y+60)});
   c.fillStyle='#E4DED2';c.fillRect(P,y+RH-1,tw,1);y+=RH});
  c.fillStyle='#E6F1FB';rr(c,P,y+24,tw,62,14);c.fill();c.fillStyle='#185FA5';c.font='600 26px Cairo,sans-serif';c.textAlign='center';
- c.fillText(X('الباقي = الجرد + استلمنا − استخدمنا','Left = count + received − used'),W/2,y+64);return cv}
+ c.fillText(X('الباقي = البداية + استلمنا − استخدمنا','Left = start + received − used'),W/2,y+64);return cv}
 function stReport(){if(!stAll().some(x=>x.tracked)){toast(X('لسا ما في مواد بالمخزن','No stock yet'));return}shareBoth(stReportText(),stReportCanvas,X('تقرير المخزن','Storeroom report'))}
 window.stReport=stReport;window.__stCanvas=stReportCanvas;window.__stText=stReportText;
 function stRefresh(){if(document.querySelector('body>.tkp.stscr.open'))stOpen(true);if(typeof render==='function'&&(tab===4||tab===8))render()}
@@ -3653,8 +3694,8 @@ function stForm(kind,onlyKey){const all=stAll().filter(x=>!onlyKey||x.k===onlyKe
   <div class="acts"><button class="b" id="stC">${t('close')}</button><button class="b pri" id="stOk">${X('حفظ','Save')}</button></div>`);
  s.querySelector('#stC').onclick=closeSheet;
  s.querySelector('#stOk').onclick=()=>{const date=(s.querySelector('#stD').value||td),note=(s.querySelector('#stNote')||{}).value||'';let n=0;const now=Date.now();
-  s.querySelectorAll('[data-i]').forEach(inp=>{const raw=inp.value.trim();if(raw==='')return;const q=num(raw);if(!isSet&&q<=0)return;const x=all[+inp.dataset.i];stk().push({id:uid(),ts:now+n,date,n:x.n,u:x.u,q:r2(q),kind:isSet?'set':'in',note:note.trim()});n++});
-  const nn=s.querySelector('#stNn');if(nn&&nn.value.trim()){const q=num(s.querySelector('#stNq').value);if(q>0||isSet){stk().push({id:uid(),ts:now+n,date,n:nn.value.trim(),u:(s.querySelector('#stNu').value.trim()||X('كجم','kg')),q:r2(q),kind:isSet?'set':'in',note:note.trim()});n++}}
+  s.querySelectorAll('[data-i]').forEach(inp=>{const raw=inp.value.trim();if(raw==='')return;const q=num(raw);if(!isSet&&q<=0)return;const x=all[+inp.dataset.i];stk().push({id:uid(),ts:(date<td?sod(date):now)+n,date,n:x.n,u:x.u,q:r2(q),kind:isSet?'set':'in',note:note.trim()});n++});
+  const nn=s.querySelector('#stNn');if(nn&&nn.value.trim()){const q=num(s.querySelector('#stNq').value);if(q>0||isSet){stk().push({id:uid(),ts:(date<td?sod(date):now)+n,date,n:nn.value.trim(),u:(s.querySelector('#stNu').value.trim()||X('كجم','kg')),q:r2(q),kind:isSet?'set':'in',note:note.trim()});n++}}
   if(!n){toast(X('ما كتبت ولا كمية','No quantities entered'));return}
   tkSave();closeSheet();stRefresh();
   if(isSet)setTimeout(()=>{const q=sheet(`<h2>${X('انحفظ الجرد ✓','Count saved ✓')}</h2><p class="hint">${X('بدك تبعت تقرير المخزن هلأ؟ فيه الجرد واللي استلمته واللي استخدمته والباقي لكل مادة.','Send the storeroom report now?')}</p><div class="acts"><button class="b" id="rLater">${X('بعدين','Later')}</button><button class="b pri" id="rNow">📄 ${X('ابعت التقرير','Send report')}</button></div>`);q.querySelector('#rLater').onclick=closeSheet;q.querySelector('#rNow').onclick=()=>{closeSheet();setTimeout(stReport,240)}},260);
@@ -3666,7 +3707,7 @@ function stItem(k){const s=sheet('<div class="stit"></div>');let edId=null;
   if(raw===''||(r.kind!=='set'&&q<=0)){qi.classList.add('bad');qi.focus();return}
   const date=(di&&di.value)||r.date;
   if(r2(q)===r2(r.q)&&date===r.date){edId=null;paint();return}
-  const ots=r.ts;stk().push(Object.assign({},r,{id:uid(),q:r2(q),date,ts:date===r.date?ots:Date.now()}));r.del=1;r.ts=Date.now();
+  const ots=r.ts;stk().push(Object.assign({},r,{id:uid(),q:r2(q),date,ts:date===r.date?ots:(date<ymd(new Date())?sod(date):Date.now())}));r.del=1;r.ts=Date.now();
   tkSave();edId=null;stRefresh();paint();toast(X('انحفظ ✓','Saved ✓'))}
  function paint(){const x=stAll().find(i=>i.k===k);if(!x){closeSheet();return}
   const recs=(x.recs||[]).slice().reverse().slice(0,30),Ar=A();
@@ -3676,7 +3717,7 @@ function stItem(k){const s=sheet('<div class="stit"></div>');let edId=null;
     <div class="sre2"><button type="button" class="sstep" data-st="-1" aria-label="${X('أقل','Less')}">−</button><input class="stq-in" inputmode="decimal" value="${esc(r2(r.q))}" aria-label="${X('الكمية','Quantity')}"><button type="button" class="sstep" data-st="1" aria-label="${X('أكثر','More')}">+</button><span class="sru">${esc(r.u)}</span></div>
     <div class="sre3"><button type="button" class="sdel">${X('حذف','Delete')}</button><span></span><button type="button" class="scan">${X('إلغاء','Cancel')}</button><button type="button" class="sok">${X('حفظ','Save')}</button></div></div>`};
   s.innerHTML=`<h2>${esc(x.n)} <small class="stunit">${esc(x.u)}</small></h2>
-  ${x.tracked?`<div class="stbig ${x.lvl}"><div class="stsum"><div><i>${X('الأساسي','Stock')}</i><b>${esc(r2(x.tot))}</b></div><div><i>${X('استخدمنا','Used')}</i><b>− ${esc(r2(x.used))}</b></div><div class="lft"><i>${X('الباقي','Left')}</i><b>${esc(r2(x.left))}</b></div></div></div>`:`<p class="hint">${X('هالمادة لسا ما بتتابعها بالمخزن.','This item is not tracked yet.')}</p>`}
+  ${x.tracked?`<div class="stbig ${x.lvl}"><div class="stsum s4"><div><i>${x.cnt!=null?X('جرد','Count'):X('مرحّل','Carried')}</i><b>${esc(x.cnt!=null?x.cnt:x.carried)}</b></div><div><i>${X('استلمنا','Received')}</i><b>+ ${esc(x.inn)}</b></div><div><i>${X('استخدمنا','Used')}</i><b>− ${esc(r2(x.used))}</b></div><div class="lft"><i>${X('الباقي','Left')}</i><b>${esc(r2(x.left))}</b></div></div></div>`:`<p class="hint">${X('هالمادة لسا ما بتتابعها بالمخزن.','This item is not tracked yet.')}</p>`}
   <div class="acts"><button class="b pri" id="sIn">+ ${X('استلام','Receive')}</button><button class="b" id="sSet">${X('جرد','Count')}</button></div>
   ${recs.length?`<div class="srhd"><span>${X('السجل','History')}</span><i>${X('اكبس على أي سطر لتعديله','Tap a line to edit')}</i></div><div class="srlist">${recs.map(recRow).join('')}</div>`:''}
   <button class="b" id="sC">${t('close')}</button>`;
@@ -3702,7 +3743,7 @@ todayHome=function(){_th.apply(this,arguments);try{const ws=stWarn();if(!ws.leng
  col.insertBefore(a,col.firstChild)}catch(e){}};
 
 // المخزن بتقرير الدورة
-window.stCycleRows=function(from,to){const out=[];stAll().filter(x=>x.tracked).forEach(x=>{const got=x.recs.filter(r=>r.kind==='in'&&r.date>=from&&(!to||r.date<=to)).reduce((a,r)=>a+(+r.q||0),0);out.push({n:x.n,u:x.u,got:r2(got),left:x.left})});return out};
+window.stCycleRows=function(from,to){const out=[];stItems().forEach(it=>{const R=calcR(it,from||null,to||null);if(R.tracked)out.push({n:it.n,u:it.u,got:R.inn,used:R.used,left:R.left})});return out};
 
 /* ---------- استلام سريع وقت التوزيع ---------- */
 // d.got = [famId] (زي ما هو) + d.gt = {famId: وقت الاستلام} + d.gx = {famId: وقت الإلغاء}
