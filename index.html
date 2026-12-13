@@ -1176,6 +1176,11 @@ html body .apsr #apQ{height:46px;font-size:17px;border:0!important;box-shadow:no
 .apdone.pop{animation:appop .25s ease-out}
 @keyframes appop{from{transform:scale(.8);opacity:.3}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.apdone.pop{animation:none}}
+.polybox{display:flex;flex-direction:column;gap:6px;background:#FFF6E5;border:1px solid #F2D9A6;border-radius:14px;padding:12px 14px;margin:2px 0 10px;font-family:var(--ui)}
+.polybox b{font-size:15px;color:#7A4208}.polybox span{font-size:13px;line-height:1.6;color:#5C4A2A}
+.polybox .polysis{font-weight:600;color:#3D2A08}
+.polybox .polyadd{margin-top:4px;min-height:44px;background:#fff;border:1px solid #E5C98A;color:#7A4208;font-weight:700}
+select.cmsel{-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#646D79 50%),linear-gradient(135deg,#646D79 50%,transparent 50%);background-position:left 16px center,left 11px center;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-inline-end:12px;min-height:44px}
 </style>
 <style id="sk_v62_touches">
 /* المخزن: كرت صغير بسطر واحد بأعلى سجل التكية */
@@ -1438,7 +1443,7 @@ document.addEventListener('click',e=>{const nb=e.target.closest('#bnav [data-nav
 let migrate=true;
 
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.classList.toggle('ar',lang==='ar');
- $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v62';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
+ $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v63';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
 function toggleLang(){lang=lang==='ar'?'en':'ar';S.set('lang',lang);applyLang();if(!$('#app').hidden)render();else lockText();}
 $('#langBtn').onclick=toggleLang;$('#lockLang').onclick=toggleLang;
 
@@ -2770,7 +2775,7 @@ function cmFamScreen(){const A=lang==='ar';let selMode=false;const sel=new Set()
   +`<div class="fsFoot" id="fsFoot" hidden><button class="b" id="fsAll" style="flex:none">${A?'تحديد الكل':'All'}</button><span id="fsCount" style="flex:1;text-align:center;font-weight:700;font-size:12px"></span><button class="b pri" id="fsShareSel" style="flex:none">${A?'مشاركة':'Share'}</button><button class="b dng" id="fsDel" style="flex:none">${A?'حذف':'Delete'}</button></div>`;
  document.body.appendChild(w);
  const fit=panelFit(w),listEl=w.querySelector('#cmflist');
- const famRow=f=>{const sz=cmNum(f.size),sub=[f.origin||'',f.hid?'#'+esc(f.hid):''].filter(Boolean).join(' · '),ck=sel.has(f.id);
+ const famRow=f=>{const sz=cmNum(f.size),sub=[cmPoly(f)?(A?'متعدد · زوجة: ':'Poly · wife: ')+esc(f.wife||'—'):'',f.origin||'',f.hid?'#'+esc(f.hid):''].filter(Boolean).join(' · '),ck=sel.has(f.id);
   return `<div class="frow${ck?' selr':''}" data-fid="${f.id}" role="button" tabindex="0">${selMode?`<span class="fchk${ck?' on':''}">${ck?'✓':''}</span>`:`<span class="fsz fl${f.flag||0}" data-flag="${f.id}">${sz?cmAr(sz):'—'}</span>`}<div class="fm"><b>${esc(f.head||f.wife||'')}</b>${sub?`<span>${sub}</span>`:''}</div>${selMode?'':`<span class="fchev">${A?'‹':'›'}</span>`}</div>`};
  const pplRow=o=>{const m=o.m,sub=[o.f.head||'',o.f.tent?(A?'خيمة '+esc(o.f.tent):'tent '+esc(o.f.tent)):''].filter(Boolean).join(' · ');
   return `<div class="frow" data-pfid="${o.f.id}" role="button" tabindex="0"><span class="fsz">${cmAr(cmAge(m))}</span><div class="fm"><b>${esc(m.name||'—')}</b><span>${m.sex==='f'?(A?'أنثى':'F'):(A?'ذكر':'M')}${sub?' · '+sub:''}</span></div><span class="fchev">${A?'‹':'›'}</span></div>`};
@@ -3496,8 +3501,8 @@ function cmShareCard(){let b='';
  else if(!camp.cid)b=`<p class="hint">${X('شارك الكشف مع اللجنة: كل عضو بحسابه، وأنت بتقرر مين بيعدّل ومين بس بيشوف.','Share with your committee: each member with their own account; you decide who edits.')}</p><div class="pact" style="gap:8px"><button class="mini" data-cmnew="1" style="flex:1;justify-content:center">${X('شارك مع اللجنة','Share')}</button><button class="mini" data-cmjoin="1" style="flex:1;justify-content:center">${X('انضم بكود','Join with code')}</button></div>`;
  else{const n=Object.keys(camp.mroles||{}).length||1;b=`<p class="hint">${X('مشترك مع '+cmAr(n)+' من اللجنة · دورك: ','Shared with '+n+' · your role: ')}${{admin:X('مسؤول','admin'),edit:X('بيعدّل','editor'),view:X('بس بيشوف','viewer')}[camp.role]||''}</p><button class="mini" data-cmmem="1" style="width:100%;justify-content:center">${X('الأعضاء','Members')}${camp.reqN&&camp.role==='admin'?' · '+cmAr(camp.reqN)+X(' طلب جديد',' new'):''}</button>`}
  return `<div class="cd tape wide"><div class="rphead">${X('اللجنة على التطبيق','Committee sharing')}</div>${b}</div>`}
-function cmFamRow(f){const tags=[];if(cmNum(f.u5))tags.push(cmBadge(cmAr(cmNum(f.u5))+X(' تحت ٥',' <5'),'a'));if(cmNum(f.old))tags.push(cmBadge(X('مسن','elderly'),'a'));if(cmNum(f.preg))tags.push(cmBadge(X('حامل/مرضع','pregnant'),'a'));if(cmNum(f.dis))tags.push(cmBadge(X('إعاقة','disability'),'r'));
- const sz=cmNum(f.size),sub=[f.tent?X('خيمة ','Tent ')+f.tent:'',f.origin||'',f.hid?'#'+esc(f.hid):''].filter(Boolean).join(' · ');
+function cmFamRow(f){const tags=[];if(cmPoly(f))tags.push(cmBadge(X('متعدد الزوجات','Polygamous'),'a'));if(cmNum(f.u5))tags.push(cmBadge(cmAr(cmNum(f.u5))+X(' تحت ٥',' <5'),'a'));if(cmNum(f.old))tags.push(cmBadge(X('مسن','elderly'),'a'));if(cmNum(f.preg))tags.push(cmBadge(X('حامل/مرضع','pregnant'),'a'));if(cmNum(f.dis))tags.push(cmBadge(X('إعاقة','disability'),'r'));
+ const sz=cmNum(f.size),sub=[cmPoly(f)&&f.wife?X('زوجة: ','Wife: ')+f.wife:'',f.tent?X('خيمة ','Tent ')+f.tent:'',f.origin||'',f.hid?'#'+esc(f.hid):''].filter(Boolean).join(' · ');
  return `<div class="frow" data-cmfam="${f.id}" role="button" tabindex="0"><span class="fsz">${sz?cmAr(sz):'—'}</span><div class="fm"><b>${hl(f.head||f.wife||'')}</b>${sub?`<span>${hl(sub)}</span>`:''}${tags.length?`<div class="ftags">${tags.join('')}</div>`:''}</div><span class="fchev">${lang==='ar'?'‹':'›'}</span></div>`}
 function cmFLabel(){const L={widow:X('الأرامل','Widows'),dis:X('ذوي الإعاقة','Disability'),u5:X('أطفال دون الخامسة','Under 5'),old:X('كبار السن','Elderly'),preg:X('حوامل ومرضعات','Pregnant/nursing'),noid:X('بدون هوية','No ID')};return L[cmFF]||(cmFQ.trim()?X('نتيجة البحث','Search result'):'')}
 function cmFamFiltered(qarg){let f=cmL('fam');const F=cmFF;
@@ -3559,14 +3564,30 @@ function cmRepShare(){const st=cmStats(),A=lang==='ar',W=WD();
  shareBoth(cmRepText(st),cf,X('تقرير المخيم','Camp report'))}
 
 /* ---- forms ---- */
+/* v63 · الحالة الاجتماعية من قائمة + تعدد الزوجات */
+const CM_STATS=['متزوج','أرملة','منفصل/ة','متعدد الزوجات','أعزب'];
+const CM_STATS_EN={'متزوج':'Married','أرملة':'Widow','منفصل/ة':'Separated','متعدد الزوجات':'Polygamous','أعزب':'Single'};
+function cmPoly(f){return /متعدد/.test(String((f&&f.stat)||''))}
+function cmStatSel(lab,v){v=String(v||'').trim();const extra=v&&CM_STATS.indexOf(v)<0?`<option value="${esc(v)}" selected>${esc(v)}</option>`:'';
+ return `<label class="fld">${lab}<select class="in cmin cmsel" id="fS"><option value="">${lang==='ar'?'— اختر —':'— choose —'}</option>${CM_STATS.map(x=>`<option value="${x}"${x===v?' selected':''}>${lang==='ar'?x:CM_STATS_EN[x]}</option>`).join('')}${extra}</select></label>`}
+function cmPolyWire(w,f,ex){const box=w.querySelector('#polyBox'),sel=w.querySelector('#fS');if(!box||!sel)return;
+ function draw(){if(sel.value!=='متعدد الزوجات'&&!/متعدد/.test(sel.value)){box.innerHTML='';return}
+  const hid=cmId(cmV(w,'fI')),sis=hid?cmL('fam').filter(x=>x.id!==f.id&&x.hid===hid&&cmPoly(x)):[];
+  box.innerHTML=`<div class="polybox"><b>${lang==='ar'?'كل زوجة بتنسجل عيلة لحالها':'Each wife is a separate family'}</b><span>${lang==='ar'?'نفس اسم الزوج وهويته، بس اسم الزوجة وهويتها وعدد أفرادها لكل عيلة. هيك كل زوجة بتستلم لحالها، وما بيعتبرهم التطبيق تكرار.':'Same husband name and ID; each family has its own wife, wife ID and size.'}</span>
+   ${sis.length?`<span class="polysis">${lang==='ar'?'زوجات مسجلات: ':'Registered: '}${sis.map(x=>esc(x.wife||'—')+(x.size?' ('+cmNum(x.size)+')':'')).join('، ')}</span>`:''}
+   ${cmCan()?`<button type="button" class="b polyadd" id="polyAdd">+ ${lang==='ar'?'احفظ وسجّل زوجة تانية':'Save and add another wife'}</button>`:''}</div>`;
+  const b=box.querySelector('#polyAdd');if(b)b.onclick=()=>{const v=k=>cmV(w,k),pre={head:v('fH'),hid:cmId(v('fI')),phone:cmPhone(v('fP')),tent:v('fT'),origin:v('fO'),housing:v('fHo'),place:v('fPl'),stat:'متعدد الزوجات'};
+   w.querySelector('#fOk').click();setTimeout(()=>{if(!w.classList.contains('open')){cmFam(null,pre);setTimeout(()=>{const x=document.querySelector('.tkp.open #fW');if(x)x.focus()},420)}},60)}}
+ sel.addEventListener('change',draw);const fi=w.querySelector('#fI');if(fi)fi.addEventListener('change',draw);draw()}
+
 const cmF=(id,lab,val,opt)=>`<label class="fld">${lab}<input class="in cmin" id="${id}" dir="${(opt&&opt.dir)||'auto'}" ${opt&&opt.num?'inputmode="numeric"':''} ${opt&&opt.type?'type="'+opt.type+'"':''} value="${esc(val==null?'':val)}" ${opt&&opt.ph?'placeholder="'+esc(opt.ph)+'"':''}></label>`;
 const cmV=(s,id)=>{const e=s.querySelector('#'+id);return e?e.value.trim():''};
-function cmFam(id){const ex=id?camp.fam.find(x=>x.id===id):null,f=ex?clone(ex):{id:uid()},ro=!cmCan(),FL=CM_FL();
+function cmFam(id,pre){const ex=id?camp.fam.find(x=>x.id===id):null,f=ex?clone(ex):Object.assign({id:uid()},pre||{}),ro=!cmCan(),FL=CM_FL();
  const n2=(a,b)=>`<div class="cm2">${a}${b}</div>`;
  const title=ex?esc(f.head||f.wife||''):X('عيلة جديدة','New family');
  const w=document.createElement('div');w.className='tkp';
  w.innerHTML=`<div class="tkbar"><button class="sbt" id="iClose">${ro?t('close'):t('cancel')}</button><b style="flex:1;text-align:center;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px">${title}</b>${ro?'<span style="width:56px"></span>':`<button class="sbt" id="fOk" style="font-weight:700">${t('save')}</button>`}</div><div class="tkb" id="cmfamb">${ex&&f.phone?`<div class="pact" style="gap:8px;margin-bottom:10px">${cmTel(f.phone)}</div>`:''}
-  ${cmF('fH',FL.head,f.head)}${n2(cmF('fI',FL.hid,f.hid,{num:1,dir:'ltr'}),cmF('fS',FL.stat,f.stat))}${n2(cmF('fW',FL.wife,f.wife),cmF('fI2',FL.hid2,f.hid2,{dir:'ltr'}))}
+  ${cmF('fH',FL.head,f.head)}${n2(cmF('fI',FL.hid,f.hid,{num:1,dir:'ltr'}),cmStatSel(FL.stat,f.stat))}${n2(cmF('fW',FL.wife,f.wife),cmF('fI2',FL.hid2,f.hid2,{dir:'ltr'}))}<div id="polyBox"></div>
   ${n2(cmF('fZ',FL.size,f.size,{num:1}),cmF('fT',FL.tent,f.tent))}${n2(cmF('fP',FL.phone,f.phone,{num:1,dir:'ltr',type:'tel'}),cmF('fO',FL.origin,f.origin))}${n2(cmF('fHo',FL.housing,f.housing),cmF('fPl',FL.place,f.place))}
   <div class="rphead" style="margin:4px 0 0">${X('الحالات الخاصة (عدد)','Vulnerable (count)')}</div>${n2(cmF('fU',FL.u5,f.u5,{num:1}),cmF('fOl',FL.old,f.old,{num:1}))}${n2(cmF('fPr',FL.preg,f.preg,{num:1}),cmF('fD',FL.dis,f.dis,{num:1}))}
   ${cmMemSection(f)}<label class="fld">${FL.notes}<textarea class="in cmin" id="fN" dir="auto" rows="2">${esc(f.notes||'')}</textarea></label>
@@ -3576,8 +3597,8 @@ function cmFam(id){const ex=id?camp.fam.find(x=>x.id===id):null,f=ex?clone(ex):{
  function close(){window.visualViewport&&visualViewport.removeEventListener('resize',fit);window.scrollTo(0,y0);w.classList.remove('open');setTimeout(()=>{w.remove();window.scrollTo(0,y0);if(window.__famRefresh)window.__famRefresh()},350)}
  if(ro){s.querySelectorAll('input,textarea').forEach(e=>e.readOnly=true);const _ma=w.querySelector('.memadd');if(_ma)_ma.style.display='none';w.querySelector('#iClose').onclick=close;requestAnimationFrame(()=>w.classList.add('open'));return}
  w.querySelector('#iClose').onclick=close;
- cmMemWire(w,f);w.querySelector('#fOk').onclick=()=>{const g=k=>cmV(s,k);f.head=g('fH');f.hid=cmId(g('fI'));f.stat=g('fS');f.wife=g('fW');f.hid2=cmId(g('fI2'));f.size=String(cmNum(g('fZ'))||'');f.tent=g('fT');f.phone=cmPhone(g('fP'));f.origin=g('fO');f.housing=g('fHo');f.place=g('fPl');['u5','old','preg','dis'].forEach((k,i)=>f[k]=String(cmNum(g(['fU','fOl','fPr','fD'][i]))||''));f.notes=s.querySelector('#fN').value.trim();cmMemDerive(f);
-  if(!f.head&&!f.wife){s.querySelector('#fH').focus();return}if(f.hid&&cmL('fam').some(x=>x.hid===f.hid&&x.id!==f.id)){toast(X('رقم الهوية هذا موجود لعيلة ثانية','This ID belongs to another family'));return}cmPut('fam',f);render();close();toast(t('saved'))};
+ cmMemWire(w,f);cmPolyWire(w,f,ex);w.querySelector('#fOk').onclick=()=>{const g=k=>cmV(s,k);f.head=g('fH');f.hid=cmId(g('fI'));f.stat=g('fS');f.wife=g('fW');f.hid2=cmId(g('fI2'));f.size=String(cmNum(g('fZ'))||'');f.tent=g('fT');f.phone=cmPhone(g('fP'));f.origin=g('fO');f.housing=g('fHo');f.place=g('fPl');['u5','old','preg','dis'].forEach((k,i)=>f[k]=String(cmNum(g(['fU','fOl','fPr','fD'][i]))||''));f.notes=s.querySelector('#fN').value.trim();cmMemDerive(f);
+  if(!f.head&&!f.wife){s.querySelector('#fH').focus();return}if(cmPoly(f)&&!f.wife&&!f.hid2){toast(X('اكتب اسم الزوجة أو هويتها، عشان نفرّق بين عائلات نفس الزوج','Enter the wife name or ID'));s.querySelector('#fW').focus();return}if(f.hid&&cmL('fam').some(x=>x.hid===f.hid&&x.id!==f.id&&!(cmPoly(f)&&cmPoly(x)&&((f.hid2&&x.hid2)?f.hid2!==x.hid2:norm(f.wife||'')!==norm(x.wife||''))))){toast(X('رقم الهوية هذا موجود لعيلة ثانية','This ID belongs to another family'));return}cmPut('fam',f);render();close();toast(t('saved'))};
  const dl=w.querySelector('#fDel');if(dl)dl.onclick=()=>confirmSheet(t('del'),X('حذف هذه العيلة من الكشف؟','Delete this family?'),t('yesDel'),()=>{cmDel('fam',f.id);render();close()});
  requestAnimationFrame(()=>w.classList.add('open'))}
 function cmCom(id,role){const ex=id?camp.com.find(x=>x.id===id):null,m=ex?clone(ex):{id:uid(),role:role||''},ro=!cmCan();
@@ -3888,7 +3909,7 @@ cmDistScreen=function(id){const A=lang==='ar';cmDistId=id;
  document.body.appendChild(w);const fit=panelFit(w),listEl=w.querySelector('#dList'),qin=w.querySelector('#dq'),qx=w.querySelector('#dqx');
  function fams(){const gs=new Set(d.got||[]);let f=cmL('fam');if(!q.trim()){if(fv==='got')f=f.filter(x=>gs.has(x.id));else if(fv==='miss')f=f.filter(x=>!gs.has(x.id))}else f=f.filter(x=>famMatch(x,q));
   return f.sort((a,b)=>String(a.tent||'').localeCompare(String(b.tent||''),'ar',{numeric:true})||String(a.head||'').localeCompare(String(b.head||''),'ar'))}
- const rowHTML=x=>{const got=(d.got||[]).includes(x.id),tm=gotTime(d,x.id),hid=qid(x.hid),sub=[x.tent?(A?'خيمة ':'Tent ')+x.tent:'',x.size?cmNA(cmNum(x.size))+(A?' أفراد':' ppl'):'',q.trim()&&hid?(A?'هوية …':'ID …')+hid.slice(-4):''].filter(Boolean).join(' · ');
+ const rowHTML=x=>{const got=(d.got||[]).includes(x.id),tm=gotTime(d,x.id),hid=qid(x.hid),sub=[cmPoly(x)&&x.wife?(A?'زوجة: ':'Wife: ')+x.wife:'',x.tent?(A?'خيمة ':'Tent ')+x.tent:'',x.size?cmNA(cmNum(x.size))+(A?' أفراد':' ppl'):'',q.trim()&&hid?(A?'هوية …':'ID …')+hid.slice(-4):''].filter(Boolean).join(' · ');
   if(q.trim())return `<div class="qrrow dqrow${got?' dup':''}" data-got="${x.id}"><div class="m"><b>${esc(x.head||x.wife||'')}</b>${sub?`<span>${sub}</span>`:''}${got?`<em>⚠️ ${tm?(A?'استلم الساعة ':'Received at ')+hm(tm):(A?'مستلم من قبل':'Already received')}</em>`:''}</div>${got?`<button type="button" class="qrbtn undo">${A?'تراجع':'Undo'}</button>`:`<button type="button" class="qrbtn">✓ ${A?'استلم':'Received'}</button>`}</div>`;
   return `<div class="frow${got?' gotit':''}" data-got="${x.id}" role="button" tabindex="0"><span class="dchk${got?' on':''}">${got?'✓':''}</span><div class="fm"><b>${esc(x.head||x.wife||'')}</b>${sub?`<span>${sub}</span>`:''}</div>${got&&tm?`<span class="qrtm">${hm(tm)}</span>`:''}</div>`};
  function cnt(){const got=(d.got||[]).length,miss=cmL('fam').length-got;w.querySelector('#dCnt').textContent=(A?'استلموا ':'Received ')+cmNA(got)+(A?'   —   لسا ':'   left ')+cmNA(miss);
@@ -3926,8 +3947,11 @@ const fld=(l,f)=>(l.map||[]).indexOf(f);
 function rowVal(l,r,f){const i=fld(l,f);return i>-1?String(r[i]==null?'':r[i]).trim():''}
 function rowName(l,r){return rowVal(l,r,'head')||rowVal(l,r,'wife')||r.filter(Boolean).slice(0,1).join('')}
 const idOf=v=>latin(cmId(v)).replace(/\D/g,'');
-function approvedIndex(){const byId={},byName={};cmL('fam').forEach(f=>{const h=idOf(f.hid);if(h)byId[h]=f;const n=norm(f.head||'');if(n)byName[n]=f});return{byId,byName}}
-function inApproved(l,r,ix){const h=idOf(rowVal(l,r,'hid'));if(h&&ix.byId[h])return true;const n=norm(rowName(l,r));return !!(n&&!h&&ix.byName[n])}
+function famKey(o){const h=idOf(o.hid);if(!h)return '';return cmPoly(o)?h+'|'+(idOf(o.hid2)||norm(o.wife||'')):h}
+function rowObj(l,r){return{head:rowVal(l,r,'head'),wife:rowVal(l,r,'wife'),hid:rowVal(l,r,'hid'),hid2:rowVal(l,r,'hid2'),stat:rowVal(l,r,'stat')}}
+function approvedIndex(){const byId={},byName={};cmL('fam').forEach(f=>{const k=famKey(f);if(k)byId[k]=f;const n=norm(f.head||'')+(cmPoly(f)?'|'+norm(f.wife||''):'');if(n)byName[n]=f});return{byId,byName}}
+function ixFind(ix,o){const k=famKey(o);if(k)return ix.byId[k]||null;const n=norm(o.head||'')+(cmPoly(o)?'|'+norm(o.wife||''):'');return (n&&ix.byName[n])||null}
+function inApproved(l,r,ix){return !!ixFind(ix,rowObj(l,r))}
 function stats(l){const m=l.marks||{};let yes=0,no=0;Object.keys(m).forEach(k=>{if(m[k]==='in')yes++;else if(m[k]==='out')no++});return{yes,no,left:Math.max(0,(l.rows||[]).length-yes-no)}}
 function saveSrc(l){l.ts=Date.now();l.n=(l.rows||[]).length;const i=camp.lists.findIndex(x=>x.id===l.id);if(i>-1)camp.lists[i]=l;else camp.lists.push(l);cmSave()}
 
@@ -3958,7 +3982,7 @@ function restoreSheet(done){const Ar=A();const R=removedFams().slice().sort((a,b
  const ok=s.querySelector('#rsOk');
  s.querySelectorAll('[data-rs]').forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.rs):sel.delete(c.dataset.rs);ok.textContent=(Ar?'رجّع المعلّمين':'Restore selected')+' ('+cmNA(sel.size)+')';ok.disabled=!sel.size});
  s.querySelector('#rsC').onclick=closeSheet;
- ok.onclick=()=>{const now=Date.now(),ix=approvedIndex();let n=0;camp.fam.forEach(f=>{if(f&&f.del&&sel.has(f.id)){const h=idOf(f.hid);if(h&&ix.byId[h])return;delete f.del;f.ts=now;n++}});cmSave();closeSheet();render();done&&done();toast(Ar?('رجع '+cmNA(n)+' عائلة للمعتمد ✓'):(n+' restored'))}}
+ ok.onclick=()=>{const now=Date.now(),ix=approvedIndex();let n=0;camp.fam.forEach(f=>{if(f&&f.del&&sel.has(f.id)){const k=famKey(f);if(k&&ix.byId[k])return;delete f.del;f.ts=now;n++}});cmSave();closeSheet();render();done&&done();toast(Ar?('رجع '+cmNA(n)+' عائلة للمعتمد ✓'):(n+' restored'))}}
 
 /* ---------- upload a list (kept separate) ---------- */
 function pick(done){const i=document.createElement('input');i.type='file';i.accept='.xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel';i.onchange=()=>{const f=i.files&&i.files[0];if(f)load(f,done)};i.click()}
@@ -3977,7 +4001,7 @@ async function load(file,done){toast(t('xLoading'));let XL;try{XL=await loadXLSX
  s.querySelector('#klOk').onclick=()=>{const l={id:uid(),ts:Date.now(),title:s.querySelector('#klT').value.trim()||file.name,kind:'src',head,map,rows:data,marks:{},n:data.length};camp.lists=camp.lists||[];saveSrc(l);closeSheet();toast(X('انحفظ الكشف ✓','List saved ✓'));done&&done();setTimeout(()=>viewer(l.id,done),250)}}
 
 /* ---------- new empty list ---------- */
-const STD_F=['head','hid','size','phone','stat','tent'];
+const STD_F=['head','hid','wife','hid2','stat','size','phone','tent'];
 function newList(done){const Ar=A();const s=sheet(`<h2>${Ar?'كشف جديد':'New list'}</h2><p class="hint">${Ar?'بتضيف الأسماء بالبحث: إذا الاسم موجود بأي كشف قديم أو بالمعتمد، بتنسخ بياناته بكبسة.':'Add names by search: copy their data from any older list in one tap.'}</p>
   <label class="fld">${Ar?'اسم الكشف':'List name'}<input class="in" id="nlT" dir="auto" value="${esc((Ar?'كشف ':'List ')+ymd(new Date()))}"></label>
   <div class="acts"><button class="b" id="nlC">${t('cancel')}</button><button class="b pri" id="nlOk">${Ar?'إنشاء':'Create'}</button></div>`);
@@ -3986,7 +4010,7 @@ function newList(done){const Ar=A();const s=sheet(`<h2>${Ar?'كشف جديد':'N
 // every known person from the approved list and all lists (except the target)
 function guessMap(l){if(l.map)return l.map;const used={};return (l.head||[]).map(h=>{const g=String(h||'').trim()?cmGuess(h,used):'skip';if(g!=='skip'&&g!=='notes')used[g]=1;return g})}
 function removedFams(){return (camp.fam||[]).filter(f=>f&&f.del&&(f.head||f.hid))}
-function pool(exceptId){const out=[],seen=new Set();const push=(o,src)=>{const h=idOf(o.hid),k=h||('n:'+norm(o.head||''));if(!o.head&&!h)return;if(seen.has(k))return;seen.add(k);out.push(Object.assign({src},o))};
+function pool(exceptId){const out=[],seen=new Set();const push=(o,src)=>{const h=idOf(o.hid),k=famKey(o)||('n:'+norm(o.head||'')+'|'+norm(o.wife||''));if(!o.head&&!h)return;if(seen.has(k))return;seen.add(k);out.push(Object.assign({src},o))};
  cmL('fam').forEach(f=>push(f,A()?'المعتمد':'Approved'));
  removedFams().forEach(f=>push(Object.assign({},f,{del:undefined}),A()?'انشال من المعتمد':'Removed'));
  cmLists().filter(l=>l.id!==exceptId&&Array.isArray(l.rows)).sort((a,b)=>(a.kind==='src'?0:1)-(b.kind==='src'?0:1)||b.ts-a.ts).forEach(l=>{const map=guessMap(l);if(map.indexOf('head')<0&&map.indexOf('hid')<0)return;
@@ -3998,13 +4022,13 @@ function addPerson(id){const Ar=A();const l=srcs().find(x=>x.id===id);if(!l)retu
   <p class="hint" id="apInfo">${Ar?('بدوّر بـ '+cmNA(P.length)+' اسم من كشوفاتك القديمة والمعتمد.'):('Searching '+P.length+' known names.')}</p><div id="apRes" class="apres"></div>
   <div class="acts"><button class="b" id="apMan">${Ar?'إضافة يدوي':'Add manually'}</button><button class="b pri" id="apDone">${Ar?'تم':'Done'}</button></div>`);
  const qi=s.querySelector('#apQ'),res=s.querySelector('#apRes');setTimeout(()=>qi.focus(),300);
- const inList=()=>{const L=srcs().find(x=>x.id===id)||l,ids=new Set(),nm=new Set();(L.rows||[]).forEach(r=>{const h=idOf(rowVal(L,r,'hid'));if(h)ids.add(h);nm.add(norm(rowName(L,r)))});return{ids,nm}};
+ const inList=()=>{const L=srcs().find(x=>x.id===id)||l,ids=new Set(),nm=new Set();(L.rows||[]).forEach(r=>{const k=famKey(rowObj(L,r));if(k)ids.add(k);nm.add(norm(rowName(L,r)))});return{ids,nm}};
  function find(q){const t0=q.trim();if(!t0)return [];const d=latin(t0).replace(/\D/g,'');
   if(/^[\d٠-٩\s]+$/.test(t0)&&d.length>=2)return P.filter(o=>{const h=idOf(o.hid);return h&&(h.endsWith(d)||(d.length>=5&&h.includes(d)))}).slice(0,12);
   const n=norm(t0);return P.filter(o=>norm([o.head,o.wife].join(' ')).includes(n)).slice(0,40)}
- function draw(){const r=find(qi.value),have=inList();
-  res.innerHTML=qi.value.trim()?(r.length?r.map((o,i)=>{const h=idOf(o.hid),added=h?have.ids.has(h):have.nm.has(norm(o.head||''));
-   return `<div class="qrrow"><div class="m"><b>${esc(o.head||o.wife||'')}</b><span>${esc([h?(Ar?'هوية …':'ID …')+h.slice(-4):'',o.size?cmNum(o.size)+(Ar?' أفراد':' ppl'):'',o.src].filter(Boolean).join(' · '))}</span></div>${added?`<span class="apdone">✓ ${Ar?'مضاف':'Added'}</span>`:`<button type="button" class="qrbtn" data-ap="${P.indexOf(o)}">+ ${Ar?'أضف':'Add'}</button>`}</div>`}).join('')
+ function draw(){const r=find(qi.value),have=inList();const fk=o=>famKey(o);
+  res.innerHTML=qi.value.trim()?(r.length?r.map((o,i)=>{const h=idOf(o.hid),k0=fk(o),added=k0?have.ids.has(k0):have.nm.has(norm(o.head||''));
+   return `<div class="qrrow"><div class="m"><b>${esc(o.head||o.wife||'')}</b><span>${esc([cmPoly(o)&&o.wife?(Ar?'زوجة: ':'Wife: ')+o.wife:'',h?(Ar?'هوية …':'ID …')+h.slice(-4):'',o.size?cmNum(o.size)+(Ar?' أفراد':' ppl'):'',o.src].filter(Boolean).join(' · '))}</span></div>${added?`<span class="apdone">✓ ${Ar?'مضاف':'Added'}</span>`:`<button type="button" class="qrbtn" data-ap="${P.indexOf(o)}">+ ${Ar?'أضف':'Add'}</button>`}</div>`}).join('')
    :`<p class="hint">${Ar?'ما لقيته بكشوفاتك. اكبس «إضافة يدوي» واكتب بياناته.':'Not found. Use “Add manually”.'}</p>`):''}
  qi.addEventListener('input',draw);
  qi.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=res.querySelectorAll('[data-ap]');if(b.length===1){e.preventDefault();b[0].click()}}});
@@ -4020,13 +4044,16 @@ function addPerson(id){const Ar=A();const l=srcs().find(x=>x.id===id);if(!l)retu
 function manual(id,name,hid){const Ar=A();const s=sheet(`<h2>${Ar?'إضافة يدوي':'Add manually'}</h2>
   <label class="fld">${Ar?'اسم رب الأسرة':'Head of family'}<input class="in" id="mN" dir="auto" value="${esc(name||'')}"></label>
   <label class="fld">${Ar?'رقم الهوية':'ID number'}<input class="in" id="mH" inputmode="numeric" value="${esc(hid||'')}"></label>
+  ${cmStatSel(Ar?'الحالة الاجتماعية':'Status','').replace('id="fS"','id="mSt"')}<div class="mrow" id="mWrow" hidden><label class="fld">${Ar?'اسم الزوجة':'Wife'}<input class="in" id="mW" dir="auto"></label><label class="fld">${Ar?'هوية الزوجة':'Wife ID'}<input class="in" id="mH2" inputmode="numeric"></label></div>
   <div class="mrow"><label class="fld">${Ar?'عدد الأفراد':'Family size'}<input class="in" id="mS" inputmode="numeric"></label><label class="fld">${Ar?'رقم الجوال':'Phone'}<input class="in" id="mP" inputmode="tel"></label></div>
   <div class="acts"><button class="b" id="mC">${t('cancel')}</button><button class="b pri" id="mOk">${Ar?'أضف':'Add'}</button></div>`);
  setTimeout(()=>s.querySelector(name?'#mH':'#mN').focus(),300);
  s.querySelector('#mC').onclick=()=>{closeSheet();setTimeout(()=>addPerson(id),240)};
- s.querySelector('#mOk').onclick=()=>{const o={head:s.querySelector('#mN').value.trim(),hid:cmId(s.querySelector('#mH').value),size:String(cmNum(s.querySelector('#mS').value)||''),phone:cmPhone(s.querySelector('#mP').value)};
+ const mst=s.querySelector('#mSt');mst.onchange=()=>{s.querySelector('#mWrow').hidden=!/متعدد/.test(mst.value)};
+ s.querySelector('#mOk').onclick=()=>{const o={head:s.querySelector('#mN').value.trim(),hid:cmId(s.querySelector('#mH').value),stat:mst.value,wife:s.querySelector('#mW').value.trim(),hid2:cmId(s.querySelector('#mH2').value),size:String(cmNum(s.querySelector('#mS').value)||''),phone:cmPhone(s.querySelector('#mP').value)};
   if(!o.head){s.querySelector('#mN').focus();return}
-  const L=srcs().find(x=>x.id===id);if(!L)return;const h=idOf(o.hid);if(h&&(L.rows||[]).some(r=>idOf(rowVal(L,r,'hid'))===h)){toast(Ar?'هالرقم موجود بالكشف':'Already in this list');return}
+  if(cmPoly(o)&&!o.wife&&!o.hid2){toast(Ar?'اكتب اسم الزوجة أو هويتها':'Enter the wife name or ID');s.querySelector('#mW').focus();return}
+  const L=srcs().find(x=>x.id===id);if(!L)return;const h=famKey(o);if(h&&(L.rows||[]).some(r=>famKey(rowObj(L,r))===h)){toast(Ar?'هالرقم موجود بالكشف':'Already in this list');return}
   L.rows.push(rowFrom(L,o));L.marks=L.marks||{};L.marks[L.rows.length-1]='in';saveSrc(L);closeSheet();toast('✓ '+o.head+(Ar?' انضاف':' added'));window.__kvRefresh&&window.__kvRefresh();window.__kpRefresh&&window.__kpRefresh();setTimeout(()=>addPerson(id),260)}}
 
 /* ---------- view + check who is present ---------- */
@@ -4046,7 +4073,7 @@ function viewer(id,refresh){const Ar=A();let l=srcs().find(x=>x.id===id);if(!l)r
   w.querySelector('#kvSeg').innerHTML=sb('all',Ar?'الكل':'All',n)+sb('left',Ar?'لسا':'Left',s.left)+sb('in',Ar?'موجود':'Present',s.yes)+sb('out',Ar?'مش موجود':'Absent',s.no);
   const idx=l.rows.map((r,i)=>i).filter(i=>{const m=l.marks[i];if(fv==='in'&&m!=='in')return false;if(fv==='out'&&m!=='out')return false;if(fv==='left'&&m)return false;return match(l.rows[i])});
   listEl.innerHTML=idx.length?idx.map(i=>{const r=l.rows[i],m=l.marks[i],hid=idOf(rowVal(l,r,'hid')),sz=rowVal(l,r,'size'),ph=rowVal(l,r,'phone');
-   const sub=[hid?(Ar?'هوية …':'ID …')+hid.slice(-4):'',sz?cmNA(cmNum(sz))+(Ar?' أفراد':' ppl'):'',ph?cmPhone(ph):''].filter(Boolean).join(' · ');
+   const ro=rowObj(l,r),sub=[cmPoly(ro)&&ro.wife?(Ar?'زوجة: ':'Wife: ')+ro.wife:'',hid?(Ar?'هوية …':'ID …')+hid.slice(-4):'',sz?cmNA(cmNum(sz))+(Ar?' أفراد':' ppl'):'',ph?cmPhone(ph):''].filter(Boolean).join(' · ');
    return `<div class="kvrow ${m==='in'?'in':m==='out'?'out':''}" data-ki="${i}"><span class="kvn">${cmNA(i+1)}</span><div class="m"><b>${esc(rowName(l,r))}</b>${sub?`<span dir="auto">${esc(sub)}</span>`:''}${inApproved(l,r,ix)?`<em>⭐ ${Ar?'بالكشف المعتمد':'In approved list'}</em>`:''}</div>${cmCan()?`<button type="button" class="kvb no ${m==='out'?'on':''}" data-km="out" aria-label="${Ar?'مش موجود':'Absent'}">✕</button><button type="button" class="kvb yes ${m==='in'?'on':''}" data-km="in" aria-label="${Ar?'موجود':'Present'}">✓</button>`:''}</div>`}).join('')
    :`<p class="hint" style="text-align:center;padding:24px">${!l.rows.length?(Ar?'الكشف فاضي. اكبس «+ إضافة اسم» تحت.':'Empty. Tap “+ Add name”.'):q.trim()?(Ar?'ما لقيت حدا. جرّب الاسم أو أرقام تانية من الهوية.':'No match.'):(Ar?'ما في أسماء هون':'Nothing here')}</p>`;
   const ft=w.querySelector('#kvFoot');ft.innerHTML=cmCan()?`<button type="button" class="b kvaddb" id="kvAdd">+ ${Ar?'إضافة اسم':'Add name'}</button><button type="button" class="b pri" id="kvOk" ${s.yes?'':'disabled'}>${Ar?'اعتماد الموجودين':'Approve present'} (${cmNA(s.yes)})</button>`:'';
@@ -4084,7 +4111,7 @@ function toRec(l,r){const o={};const extra=[];(l.map||[]).forEach((f,i)=>{const 
  if(extra.length)o.notes=extra.join(' · ');return o}
 function approve(l){const Ar=A();const pres=l.rows.filter((r,i)=>l.marks[i]==='in');if(!pres.length)return;
  const ix=approvedIndex(),seen=new Set();let isNew=0,isOld=0;
- pres.forEach(r=>{const h=idOf(rowVal(l,r,'hid')),n=norm(rowName(l,r)),f=(h&&ix.byId[h])||(!h&&n&&ix.byName[n]);if(f){isOld++;seen.add(f.id)}else isNew++});
+ pres.forEach(r=>{const f=ixFind(ix,rowObj(l,r));if(f){isOld++;seen.add(f.id)}else isNew++});
  const gone=cmL('fam').filter(f=>!seen.has(f.id)).length;
  const s=sheet(`<h2>${Ar?'اعتماد الموجودين':'Approve present'}</h2>
   <p class="hint">${Ar?('عندك '+cmNA(pres.length)+' عيلة معلّمة «موجود». كيف بدك تعتمدهم؟'):(pres.length+' families marked present.')}</p>
@@ -4096,9 +4123,9 @@ function approve(l){const Ar=A();const pres=l.rows.filter((r,i)=>l.marks[i]==='i
  s.querySelector('#apC').onclick=closeSheet;
  s.querySelectorAll('input[name=kvm]').forEach(r=>r.onchange=()=>{const w0=s.querySelector('#kvW');if(w0)w0.hidden=s.querySelector('input[name=kvm]:checked').value!=='rep'});
  s.querySelector('#apOk').onclick=()=>{const mode=s.querySelector('input[name=kvm]:checked').value,now=Date.now(),keep=new Set();let add=0,up=0,rm=0;
-  pres.forEach(r=>{const o=toRec(l,r),h=idOf(o.hid),n=norm(o.head||''),f=(h&&ix.byId[h])||(!h&&n&&ix.byName[n]);
+  pres.forEach(r=>{const o=toRec(l,r),f=ixFind(ix,o);
    if(f){Object.keys(o).forEach(k=>{if(o[k]!==''&&(f[k]==null||f[k]===''))f[k]=o[k]});f.ts=now;keep.add(f.id);up++}
-   else if(o.head||o.hid){const rec=Object.assign({id:uid(),ts:now},o);camp.fam.push(rec);keep.add(rec.id);if(h)ix.byId[h]=rec;add++}});
+   else if(o.head||o.hid){const rec=Object.assign({id:uid(),ts:now},o);camp.fam.push(rec);keep.add(rec.id);const k=famKey(rec);if(k)ix.byId[k]=rec;add++}});
   if(mode==='rep')camp.fam.forEach(f=>{if(f&&!f.del&&!keep.has(f.id)){f.del=1;f.ts=now;rm++}});
   l.approvedAt=now;saveSrc(l);cmSave();closeSheet();render();window.__kpRefresh&&window.__kpRefresh();
   toast(Ar?('تم ✓ انضاف '+cmNA(add)+(up?' · انحدث '+cmNA(up):'')+(rm?' · انشال '+cmNA(rm):'')):('Done: +'+add+(up?' ~'+up:'')+(rm?' -'+rm:'')))}}
