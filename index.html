@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>(function(){window.__errs=window.__errs||[];
+function add(m){try{if(window.__errs.length<8)window.__errs.push(String(m).slice(0,300))}catch(e){}}
+window.addEventListener('error',function(e){add((e.message||'error')+(e.lineno?' @'+e.lineno+':'+(e.colno||''):''))});
+window.addEventListener('unhandledrejection',function(e){add('promise: '+((e.reason&&(e.reason.message||e.reason))||''))});
+function vis(id){var el=document.getElementById(id);if(!el)return false;var s=getComputedStyle(el);return s.display!=='none'&&s.visibility!=='hidden'&&el.offsetHeight>0&&parseFloat(s.opacity||'1')>0.05}
+function check(){if(vis('lock')||vis('bnav')||document.querySelector('.tkp.open,.sheet'))return;
+ if(document.getElementById('pnErr'))return;var errs=window.__errs.slice();
+ var d=document.createElement('div');d.id='pnErr';d.setAttribute('role','alert');
+ d.style.cssText='position:fixed;inset:0;z-index:99999;background:#F1EFE8;color:#2C2C2A;font-family:-apple-system,Tahoma,sans-serif;direction:rtl;padding:calc(40px + env(safe-area-inset-top,0px)) 20px 24px;overflow:auto';
+ d.innerHTML='<h2 style="color:#0C447C;margin:0 0 8px;font-size:22px">التطبيق ما فتح منيح</h2><p style="font-size:15px;line-height:1.7;margin:0 0 12px">بياناتك محفوظة على جوالك وبحسابك، ما انمسح إشي. صوّر هالشاشة وابعتها لـ Claude عشان يصلّح المشكلة.</p><pre id="pnErrT" dir="ltr" style="white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #E4DED2;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;max-height:45vh;overflow:auto"></pre><div style="display:flex;gap:8px;margin-top:14px"><button id="pnErrR" style="flex:1;min-height:48px;border:0;border-radius:12px;background:#0C447C;color:#fff;font-size:16px;font-weight:700">إعادة المحاولة</button><button id="pnErrC" style="flex:1;min-height:48px;border:1px solid #D8D2C6;border-radius:12px;background:#fff;color:#0C447C;font-size:16px">نسخ الخطأ</button></div>';
+ document.body.appendChild(d);var info=(errs.length?errs.join('\n'):'no error message')+'\nUA: '+navigator.userAgent+'\nv: '+(document.getElementById('appName')?'':'')+(document.title||'');
+ document.getElementById('pnErrT').textContent=info;
+ document.getElementById('pnErrR').onclick=function(){location.reload()};
+ document.getElementById('pnErrC').onclick=function(){try{navigator.clipboard.writeText(info)}catch(e){}this.textContent='انتسخ ✓'}}
+window.addEventListener('load',function(){setTimeout(check,4000);setTimeout(check,9000)});
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1335,7 +1351,7 @@ document.addEventListener('click',e=>{const nb=e.target.closest('#bnav [data-nav
 let migrate=true;
 
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.classList.toggle('ar',lang==='ar');
- $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v59';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
+ $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v60';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
 function toggleLang(){lang=lang==='ar'?'en':'ar';S.set('lang',lang);applyLang();if(!$('#app').hidden)render();else lockText();}
 $('#langBtn').onclick=toggleLang;$('#lockLang').onclick=toggleLang;
 
@@ -3566,7 +3582,7 @@ if('serviceWorker' in navigator&&hosted){navigator.serviceWorker.register('sw.js
 try{if(au&&localStorage.getItem('pn2__first')){imgsReady.then(()=>setTimeout(async()=>{const ok=await syncNow(true);if(ok)localStorage.removeItem('pn2__first')},2500))}}catch(e){}
 try{if(localStorage.getItem('pn2__migbad'))setTimeout(()=>toast(lang==='ar'?'ما انتقل كل شي من التطبيق القديم، المساحة ممتلئة':'Some data did not copy: storage is full'),3000)}catch(e){}
 
-/* ===== v57 · مخزن التكية + استلام سريع وقت التوزيع ===== */
+try{/* ===== v57 · مخزن التكية + استلام سريع وقت التوزيع ===== */
 (function(){
 const A=()=>lang==='ar';
 const num=v=>{const n=parseFloat(latin(String(v==null?'':v)).replace(/[٬,]/g,'.').replace(/[^\d.\-]/g,''));return isFinite(n)?n:0};
@@ -3630,9 +3646,10 @@ function lvlText(x){if(!x.tracked)return X('ما سجّلت استلام لها�
 function warnLine(ws){return ws.map(x=>x.lvl==='out'?X(x.n+' خلص',x.n+' is out'):(x.daysLeft===0?X(x.n+' ما بيكفي طبخة كاملة',x.n+': not enough for one cooking day'):X(x.n+' بيخلص بعد '+(x.daysLeft===1?'يوم':'يومين'),x.n+' runs out in '+x.daysLeft+' day(s)'))).join(' · ')}
 
 // كرت صغير بأعلى سجل التكية
-window.stCard=function(){const all=stAll(),tr=all.filter(x=>x.tracked),ws=tr.filter(x=>x.lvl!=='ok');
+window.stCard=function(){try{return stCard0()}catch(e){(window.__errs=window.__errs||[]).push('stCard: '+e.message);return ''}};
+function stCard0(){const all=stAll(),tr=all.filter(x=>x.tracked),ws=tr.filter(x=>x.lvl!=='ok');
  if(!tr.length)return `<div class="cd tape wide stcard" role="button" tabindex="0" data-stock="1"><span class="stic">📦</span><span class="stm"><b>${X('المخزن','Storeroom')}</b><i>${X('سجّل المواد اللي استلمتها، والتطبيق بيحسبلك الباقي','Log what you receive and the app works out what is left')}</i></span><span class="stch">${A()?'‹':'›'}</span></div>`;
- return `<div class="cd tape wide stcard ${ws.length?'warn':''}" role="button" tabindex="0" data-stock="1"><span class="stic">${ws.length?'⚠️':'📦'}</span><span class="stm"><b>${X('المخزن','Storeroom')}</b><i>${ws.length?esc(warnLine(ws)):X('كل المواد كافية · '+tr.length+' مواد','All items are enough · '+tr.length+' items')}</i></span><span class="stch">${A()?'‹':'›'}</span></div>`};
+ return `<div class="cd tape wide stcard ${ws.length?'warn':''}" role="button" tabindex="0" data-stock="1"><span class="stic">${ws.length?'⚠️':'📦'}</span><span class="stm"><b>${X('المخزن','Storeroom')}</b><i>${ws.length?esc(warnLine(ws)):X('كل المواد كافية · '+tr.length+' مواد','All items are enough · '+tr.length+' items')}</i></span><span class="stch">${A()?'‹':'›'}</span></div>`}
 
 function stOpen(replace){let w=replace?document.querySelector('body>.tkp.stscr.open'):null;const fresh=!w;
  if(fresh){w=document.createElement('div');w.className='tkp cyscr stscr';document.body.appendChild(w)}
@@ -3813,7 +3830,7 @@ cmDistScreen=function(id){const A=lang==='ar';cmDistId=id;
  window.__distRefresh=draw;
  requestAnimationFrame(()=>w.classList.add('open'))};
 })();
-
+}catch(__e){(window.__errs=window.__errs||[]).push('features: '+(__e&&__e.message))}
 })();
 </script>
 
