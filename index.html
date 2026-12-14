@@ -1181,6 +1181,7 @@ html body .apsr #apQ{height:46px;font-size:17px;border:0!important;box-shadow:no
 .polybox .polysis{font-weight:600;color:#3D2A08}
 .polybox .polyadd{margin-top:4px;min-height:44px;background:#fff;border:1px solid #E5C98A;color:#7A4208;font-weight:700}
 select.cmsel{-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#646D79 50%),linear-gradient(135deg,#646D79 50%,transparent 50%);background-position:left 16px center,left 11px center;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-inline-end:12px;min-height:44px}
+.lpinfo{margin:0 12px 6px!important;font-size:12px!important;color:#646D79}
 </style>
 <style id="sk_v62_touches">
 /* المخزن: كرت صغير بسطر واحد بأعلى سجل التكية */
@@ -1443,7 +1444,7 @@ document.addEventListener('click',e=>{const nb=e.target.closest('#bnav [data-nav
 let migrate=true;
 
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.classList.toggle('ar',lang==='ar');
- $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v63';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
+ $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v64';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
 function toggleLang(){lang=lang==='ar'?'en':'ar';S.set('lang',lang);applyLang();if(!$('#app').hidden)render();else lockText();}
 $('#langBtn').onclick=toggleLang;$('#lockLang').onclick=toggleLang;
 
@@ -2968,27 +2969,34 @@ function cmCellEdit(label,val,cb){const A=lang==='ar';
  requestAnimationFrame(()=>ov.classList.add('on'));
  setTimeout(()=>{inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(e){}},70)}
 /* full-screen preview: edit cells, drop rows, then share or save */
-function cmPreviewList(meta){const A=lang==='ar';let head=meta.head.slice(),rows=meta.rows.map(r=>r.slice()),title=meta.title,savedId=meta.listId||null;
+/* v64 · التصدير بالأعمدة اللي فيها بيانات بس (وعمود الملاحظات بيضل دايماً) */
+function cmColHas(rows,i){return rows.some(r=>r[i]!==''&&r[i]!=null&&String(r[i]).trim()!=='')}
+function cmIsNotes(h){return /ملاحظ|notes?/i.test(String(h||''))}
+function cmColsOn(head,rows){const on=head.map((h,i)=>cmIsNotes(h)||cmColHas(rows,i));if(!on.some(Boolean))return head.map(()=>true);return on}
+function cmColsWire(w,head,rows,on){const box=w.querySelector('#lpCols');if(!box)return;const n=on.filter(x=>!x).length;
+ box.innerHTML=n?`<p class="hint lpinfo">${lang==='ar'?('انشال '+cmNA(n)+' عمود فاضي من الملف (عمود الملاحظات بيضل)'):(n+' empty columns left out (notes kept)')}</p>`:''}
+
+function cmPreviewList(meta){const A=lang==='ar';let head=meta.head.slice(),rows=meta.rows.map(r=>r.slice()),title=meta.title,savedId=meta.listId||null;const on=cmColsOn(head,rows);const vh=()=>head.filter((_,i)=>on[i]),vr=()=>rows.map(r=>r.filter((_,i)=>on[i]));
  const w=document.createElement('div');w.className='tkp lprev';w.style.zIndex='38';
- const tbl=()=>`<table class="ltbl"><thead><tr><th>#</th>${head.map(h=>`<th>${esc(h)}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr data-ri="${i}"><td class="lidx">${cmAr(i+1)}</td>${r.map((c,ci)=>`<td class="led" data-ci="${ci}">${esc(String(c==null?'':c))}</td>`).join('')}<td class="lx"><button type="button" data-rx="${i}">×</button></td></tr>`).join('')}</tbody></table>`;
+ const tbl=()=>`<table class="ltbl"><thead><tr><th>#</th>${head.map((h,ci)=>on[ci]?`<th>${esc(h)}</th>`:'').join('')}<th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr data-ri="${i}"><td class="lidx">${cmAr(i+1)}</td>${r.map((c,ci)=>on[ci]?`<td class="led" data-ci="${ci}">${esc(String(c==null?'':c))}</td>`:'').join('')}<td class="lx"><button type="button" data-rx="${i}">×</button></td></tr>`).join('')}</tbody></table>`;
  w.innerHTML=`<div class="fsHd"><div class="tkbar"><button class="sbt" id="lpBack">${A?'رجوع':'Back'}</button><b>${A?'معاينة الكشف':'Preview'}</b>${savedId?`<button class="sbt" id="lpDel" style="color:#B4453B">${A?'حذف':'Delete'}</button>`:'<span style="width:46px"></span>'}</div>`
   +`<input class="in" id="lpTitle" dir="auto" value="${esc(title)}" style="margin:0 10px 6px;width:calc(100% - 20px);font-weight:700">`
-  +`<div class="fcount" id="lpCnt" style="margin:0 10px 6px"></div>`
+  +`<div class="fcount" id="lpCnt" style="margin:0 10px 6px"></div><div class="lpcols" id="lpCols"></div>`
   +`<p class="hint" style="margin:0 12px 6px;font-size:11px">${A?'تقدر تعدّل الخانات أو تشيل صفوف. التعديل هون على الكشف بس، مش على بيانات العائلات.':'Edit cells or remove rows; changes affect this report only.'}</p></div>`
   +`<div class="fsList" id="lpBody">${tbl()}</div>`
   +`<div class="fsFoot" style="flex-wrap:wrap;gap:8px"><button class="b" id="lpSave" style="flex:1 1 100%">${savedId?(A?'حفظ التعديل':'Save'):(A?'حفظ في الكشوفات':'Save to reports')}</button><button class="b pri" id="lpPdf" style="flex:1">${A?'مشاركة PDF':'Share PDF'}</button><button class="b pri" id="lpShare" style="flex:1">${A?'مشاركة إكسل':'Share Excel'}</button></div>`;
  document.body.appendChild(w);const fit=panelFit(w);
  function cnt(){w.querySelector('#lpCnt').textContent=cmNA(rows.length)+(A?' صف':' rows')}
  function redraw(){w.querySelector('#lpBody').innerHTML=tbl();cnt()}
- cnt();
+ cnt();cmColsWire(w,head,rows,on);
  function close(){window.visualViewport&&visualViewport.removeEventListener('resize',fit);w.classList.remove('open');setTimeout(()=>w.remove(),350)}
  w.querySelector('#lpBack').onclick=close;
  w.querySelector('#lpTitle').addEventListener('input',e=>title=e.target.value);
  w.querySelector('#lpBody').addEventListener('click',e=>{const bx=e.target.closest('[data-rx]');if(bx){rows.splice(+bx.dataset.rx,1);redraw();return}
   const td=e.target.closest('td.led');if(!td)return;const tr=td.closest('tr');if(!tr)return;const ri=+tr.dataset.ri,ci=+td.dataset.ci;
   cmCellEdit(head[ci],rows[ri][ci],v=>{if(rows[ri]){rows[ri][ci]=v;td.textContent=v}})});
- w.querySelector('#lpShare').onclick=()=>cmXlsx(title.trim()||cmListTitle(),head,rows);
- w.querySelector('#lpPdf').onclick=()=>cmPrintPDF(title.trim()||cmListTitle(),head,rows);
+ w.querySelector('#lpShare').onclick=()=>cmXlsx(title.trim()||cmListTitle(),vh(),vr());
+ w.querySelector('#lpPdf').onclick=()=>cmPrintPDF(title.trim()||cmListTitle(),vh(),vr());
  w.querySelector('#lpSave').onclick=()=>{cmSaveList({id:savedId,title:title.trim()||cmListTitle(),kind:meta.kind,head,rows});savedId=savedId||1;toast(A?'تم الحفظ في الكشوفات':'Saved');if(window.__listsRefresh)window.__listsRefresh()};
  const dl=w.querySelector('#lpDel');if(dl)dl.onclick=()=>confirmSheet(A?'حذف الكشف':'Delete report',A?'رح يتحذف الكشف المحفوظ. متأكد؟':'Delete this saved report?',A?'نعم، احذف':'Delete',()=>{const i=camp.lists.findIndex(x=>x.id===meta.listId);if(i>-1)camp.lists[i]={id:meta.listId,ts:Date.now(),del:1};cmSave();if(window.__listsRefresh)window.__listsRefresh();close()});
  requestAnimationFrame(()=>w.classList.add('open'))}
