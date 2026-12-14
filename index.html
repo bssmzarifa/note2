@@ -1198,6 +1198,29 @@ select.cmsel{-webkit-appearance:none;appearance:none;background-image:linear-gra
 /* رقم الهاتف على كرت الملاحظة: بسطر واحد */
 .cd .num{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-size:clamp(14px,4.4vw,18px)!important;letter-spacing:0!important}
 </style>
+<style id="sk_v67_xcols">
+.xcov .assheet{max-height:88vh;display:flex;flex-direction:column}
+.xcbox{background:#FBFAF7;border-radius:14px;overflow:hidden;margin-bottom:7px;display:flex;flex-direction:column;min-height:0}
+.xchd{padding:12px 14px 6px;text-align:center}
+.xchd b{display:block;font-size:15px;color:#1C2430}
+.xchd span{display:block;font-size:12px;color:#8A887F;margin-top:3px}
+.xcq{display:flex;gap:6px;justify-content:center;padding:4px 10px 9px;border-bottom:.5px solid #ECEAE1}
+.xcq button{border:0;background:#E3EDF8;color:#0C447C;font-size:12px;font-weight:600;border-radius:999px;padding:6px 11px;min-height:30px}
+.xcq button:active{background:#D3E2F3}
+.xclist{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
+.xcrow{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:0 14px;min-height:44px;border-top:.5px solid #ECEAE1;text-align:start;font:inherit;color:#1C2430}
+.xcrow:first-child{border-top:0}
+.xcrow:active{background:#F0EEE8}
+.xcck{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:1.5px solid #C9C6BC;display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
+.xcrow.on .xcck{background:#0C447C;border-color:#0C447C}
+.xcrow.on .xcck:after{content:'';width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.xcl{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xcrow:not(.on) .xcl{color:#8A887F}
+.xctag{font-size:10.5px;color:#8A887F;background:#F0EEE8;border-radius:6px;padding:2px 6px}
+.xcgo{width:100%;border:0;background:#0C447C;color:#fff;padding:13px;font-size:15px;font-weight:700;border-radius:14px;margin-bottom:7px}
+.xcgo:disabled{background:#B9C6D6}
+.xcgo:active{background:#0A3A6A}
+</style>
 </head>
 <body>
 <div id="lock" hidden>
@@ -1444,7 +1467,7 @@ document.addEventListener('click',e=>{const nb=e.target.closest('#bnav [data-nav
 let migrate=true;
 
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.classList.toggle('ar',lang==='ar');
- $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v66';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
+ $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v67';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
 function toggleLang(){lang=lang==='ar'?'en':'ar';S.set('lang',lang);applyLang();if(!$('#app').hidden)render();else lockText();}
 $('#langBtn').onclick=toggleLang;$('#lockLang').onclick=toggleLang;
 
@@ -2998,7 +3021,7 @@ function cmPreviewList(meta){const A=lang==='ar';let head=meta.head.slice(),rows
  w.querySelector('#lpBody').addEventListener('click',e=>{const bx=e.target.closest('[data-rx]');if(bx){rows.splice(+bx.dataset.rx,1);redraw();return}
   const td=e.target.closest('td.led');if(!td)return;const tr=td.closest('tr');if(!tr)return;const ri=+tr.dataset.ri,ci=+td.dataset.ci;
   cmCellEdit(head[ci],rows[ri][ci],v=>{if(rows[ri]){rows[ri][ci]=v;td.textContent=v}})});
- w.querySelector('#lpShare').onclick=()=>cmXlsx(title.trim()||cmListTitle(),vh(),vr());
+ w.querySelector('#lpShare').onclick=()=>cmXlsx(title.trim()||cmListTitle(),head,rows);
  w.querySelector('#lpPdf').onclick=()=>cmPrintPDF(title.trim()||cmListTitle(),vh(),vr());
  w.querySelector('#lpSave').onclick=()=>{cmSaveList({id:savedId,title:title.trim()||cmListTitle(),kind:meta.kind,head,rows});savedId=savedId||1;toast(A?'تم الحفظ في الكشوفات':'Saved');if(window.__listsRefresh)window.__listsRefresh()};
  const dl=w.querySelector('#lpDel');if(dl)dl.onclick=()=>confirmSheet(A?'حذف الكشف':'Delete report',A?'رح يتحذف الكشف المحفوظ. متأكد؟':'Delete this saved report?',A?'نعم، احذف':'Delete',()=>{const i=camp.lists.findIndex(x=>x.id===meta.listId);if(i>-1)camp.lists[i]={id:meta.listId,ts:Date.now(),del:1};cmSave();if(window.__listsRefresh)window.__listsRefresh();close()});
@@ -4146,6 +4169,74 @@ const _fs=cmFamScreen;
 window.__famPicker=picker;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cmv="fam"]');if(!b)return;e.preventDefault();e.stopPropagation();picker()},true);
 })();
+
+/* v67 · قبل الإكسل: اختار الأعمدة (وبيتذكر اختيارك لكل نوع كشف) + شكل أرتب للملف */
+try{(function(){
+const XK='xcols',key=h=>String(h==null?'':h).trim();
+const sig=head=>head.map(key).join('|');
+function picker(title,head,rows,go){const A=lang==='ar';
+ const has=head.map((h,i)=>cmColHas(rows,i)||cmIsNotes(h));
+ const mem=(S.get(XK,{})||{})[sig(head)];
+ let on=head.map((h,i)=>{if(mem){if((mem.on||[]).indexOf(key(h))>-1)return true;if((mem.off||[]).indexOf(key(h))>-1)return false}return has[i]});
+ const ov=document.createElement('div');ov.className='asov xcov';
+ const row=(h,i)=>`<button type="button" class="xcrow${on[i]?' on':''}" data-xi="${i}" role="checkbox" aria-checked="${on[i]}"><span class="xcck"></span><span class="xcl" dir="auto">${esc(key(h)||(A?'بدون اسم':'Untitled'))}</span>${has[i]?'':`<span class="xctag">${A?'فاضي':'empty'}</span>`}</button>`;
+ ov.innerHTML=`<div class="assheet" role="dialog" aria-modal="true"><div class="xcbox"><div class="xchd"><b>${A?'شو الأعمدة اللي بدك إياها؟':'Which columns?'}</b><span>${A?'علّم صح عاللي بدك يطلع بملف الإكسل':'Tick the columns to include'} · ${cmNA(rows.length)} ${A?'صف':'rows'}</span></div>`
+  +`<div class="xcq"><button type="button" data-q="all">${A?'الكل':'All'}</button><button type="button" data-q="data">${A?'اللي فيها بيانات':'With data'}</button><button type="button" data-q="none">${A?'ولا شي':'None'}</button></div>`
+  +`<div class="xclist">${head.map(row).join('')}</div></div>`
+  +`<button type="button" class="xcgo" id="xcGo"></button><button type="button" class="ascancel" id="xcCancel">${A?'إلغاء':'Cancel'}</button></div>`;
+ document.body.appendChild(ov);
+ const btn=ov.querySelector('#xcGo');
+ function sync(){ov.querySelectorAll('.xcrow').forEach(b=>{const i=+b.dataset.xi;b.classList.toggle('on',on[i]);b.setAttribute('aria-checked',on[i])});const n=on.filter(Boolean).length;btn.disabled=!n;btn.textContent=n?((A?'صدّر الإكسل · ':'Export Excel · ')+cmNA(n)+(A?(n>=3&&n<=10?' أعمدة':' عمود'):' columns')):(A?'اختار عمود واحد عالأقل':'Pick at least one column')}
+ const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),200)};
+ ov.addEventListener('click',e=>{if(e.target===ov){close();return}
+  const q=e.target.closest('[data-q]');if(q){const m=q.dataset.q;on=head.map((_,i)=>m==='all'?true:m==='none'?false:has[i]);sync();return}
+  const r=e.target.closest('.xcrow');if(r){const i=+r.dataset.xi;on[i]=!on[i];sync()}});
+ ov.querySelector('#xcCancel').onclick=close;
+ btn.onclick=()=>{const all=S.get(XK,{})||{};all[sig(head)]={on:head.filter((_,i)=>on[i]).map(key),off:head.filter((_,i)=>!on[i]).map(key),ts:Date.now()};
+  const ks=Object.keys(all).sort((a,b)=>(all[b].ts||0)-(all[a].ts||0));ks.slice(30).forEach(k=>delete all[k]);S.set(XK,all);
+  const keep=head.map((_,i)=>i).filter(i=>on[i]);close();setTimeout(()=>go(keep.map(i=>head[i]),rows.map(r=>keep.map(i=>r[i]))),150)};
+ sync();requestAnimationFrame(()=>ov.classList.add('on'))}
+
+async function nice(title,head,rows){toast(t('xLoading'));let XL;try{XL=await loadXLSX()}catch(e){toast(t('xLibFail'));return}
+ const A=lang==='ar',ncol=head.length+1,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),F='Arial';
+ const info=cmHeadLines(title),aoa=[];
+ info.forEach(x=>{const r=[x];for(let c=1;c<ncol;c++)r.push('');aoa.push(r)});
+ aoa.push([]);const hr=aoa.length;
+ aoa.push([A?'م':'#'].concat(head.map(key)));
+ rows.forEach((r,i)=>aoa.push([i+1].concat(r.map(c=>c==null?'':c))));
+ const fr=aoa.length;{const r=[(A?'المجموع: ':'Total: ')+rows.length+(A?(rows.length>=3&&rows.length<=10?' صفوف':' صف'):' rows')];for(let c=1;c<ncol;c++)r.push('');aoa.push(r)}
+ /* عربي: الأعمدة بتبلش من اليمين بكل البرامج (حتى عارض الآيفون) */
+ const RV=A;if(RV)for(let r=hr;r<fr;r++)aoa[r]=aoa[r].slice().reverse();
+ const ixc=RV?ncol-1:0,hcol=c=>RV?ncol-2-c:c-1,noteC=new Set();head.forEach((h,i)=>{if(cmIsNotes(h))noteC.add(RV?ncol-2-i:i+1)});
+ const ws=XL.utils.aoa_to_sheet(aoa);
+ const cols=[];for(let c=0;c<ncol;c++){let mx=0;for(let r=hr+1;r<fr;r++){const v=aoa[r][c];const L=v==null?0:String(v).length;if(L>mx)mx=L}
+  const hl=String(aoa[hr][c]||'').length;cols.push({wch:c===ixc?5:clamp(Math.max(mx+3,Math.min(hl+2,14)),7,noteC.has(c)?36:28)})}
+ ws['!cols']=cols;
+ let maxLines=1;for(let c=0;c<ncol;c++){if(c===ixc)continue;const h=String(aoa[hr][c]||''),w=cols[c].wch;maxLines=Math.max(maxLines,Math.ceil(h.length/Math.max(w-2,3)))}
+ const tw=cols.reduce((a,c)=>a+c.wch,0);
+ const rh=[];for(let i=0;i<aoa.length;i++)rh.push({hpt:20});
+ info.forEach((x,i)=>{const lines=Math.ceil(String(x).length*1.1/Math.max(tw,10));rh[i]={hpt:(i===0?30:20)*Math.max(1,lines)}});
+ rh[hr-1]={hpt:8};rh[hr]={hpt:clamp(12+maxLines*13,26,70)};
+ for(let r=hr+1;r<fr;r++){let ln=1;noteC.forEach(c=>{const v=String(aoa[r][c]==null?'':aoa[r][c]);ln=Math.max(ln,Math.ceil(v.length/Math.max(cols[c].wch-2,4)))});rh[r]={hpt:clamp(8+ln*13,21,80)}}
+ rh[fr]={hpt:24};ws['!rows']=rh;
+ ws['!merges']=info.map((_,i)=>({s:{r:i,c:0},e:{r:i,c:ncol-1}})).concat([{s:{r:fr,c:0},e:{r:fr,c:ncol-1}}]);
+ ws['!margins']={left:.35,right:.35,top:.45,bottom:.45,header:.25,footer:.25};
+ if(rows.length)ws['!autofilter']={ref:XL.utils.encode_range({s:{r:hr,c:0},e:{r:fr-1,c:ncol-1}})};
+ const B=(rgb)=>{const x={style:'thin',color:{rgb}};return{top:x,bottom:x,left:x,right:x}},bd=B('D9D6CC'),bh=B('0A3A6A');
+ for(let r=0;r<aoa.length;r++)for(let c=0;c<ncol;c++){const ref=XL.utils.encode_cell({r,c});let cell=ws[ref];if(!cell){if(r===hr-1)continue;cell=ws[ref]={t:'s',v:''}}
+  if(r<hr-1){const top=r===0,last=r===hr-2;cell.s={font:{name:F,bold:top||last,sz:top?15:last?12:10.5,color:{rgb:top?'FFFFFF':last?'0C447C':'4F5967'}},fill:{patternType:'solid',fgColor:{rgb:top?'0C447C':'E3EDF8'}},alignment:{horizontal:'center',vertical:'center',wrapText:true,readingOrder:A?2:1}}}
+  else if(r===hr)cell.s={font:{name:F,bold:true,sz:11,color:{rgb:'FFFFFF'}},fill:{patternType:'solid',fgColor:{rgb:'0C447C'}},alignment:{horizontal:'center',vertical:'center',wrapText:true,readingOrder:A?2:1},border:bh};
+  else if(r===fr)cell.s={font:{name:F,bold:true,sz:11,color:{rgb:'27692C'}},fill:{patternType:'solid',fgColor:{rgb:'E4F2E1'}},alignment:{horizontal:A?'right':'left',vertical:'center',indent:1,readingOrder:A?2:1},border:B('BFD9BA')};
+  else{const v=String(cell.v==null?'':cell.v),isIx=c===ixc,isNum=isIx||/^[0-9٠-٩+\-\s\/.]+$/.test(v),zebra=(r-hr)%2===0;
+   cell.s={font:{name:F,sz:isIx?9.5:10.5,color:{rgb:isIx?'8A887F':'1C2430'}},alignment:{horizontal:isNum?'center':(A?'right':'left'),indent:isNum?0:1,vertical:'center',wrapText:noteC.has(c),readingOrder:A?2:1},border:bd};
+   if(zebra)cell.s.fill={patternType:'solid',fgColor:{rgb:'F7F5EF'}}}}
+ const wb=XL.utils.book_new();XL.utils.book_append_sheet(wb,ws,A?'الكشف':'List');wb.Workbook={Views:[{RTL:false}]};
+ const buf=XL.write(wb,{type:'array',bookType:'xlsx',cellStyles:true});
+ const fn=String(title).replace(/[\\/:*?"<>|()\[\]]/g,' ').replace(/\s+/g,' ').trim();
+ fileReady(new File([buf],fn+'.xlsx',{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
+window.__xlsxNice=nice;
+cmXlsx=function(title,head,rows){head=head||[];rows=rows||[];if(!head.length)return nice(title,head,rows);picker(title,head,rows,(h,r)=>nice(title,h,r))};
+})()}catch(__x){(window.__errs=window.__errs||[]).push('v67 xcols: '+(__x&&__x.message))}
 }catch(__e){(window.__errs=window.__errs||[]).push('features: '+(__e&&__e.message))}
 })();
 </script>
