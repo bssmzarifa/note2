@@ -1477,7 +1477,7 @@ document.addEventListener('click',e=>{const nb=e.target.closest('#bnav [data-nav
 let migrate=true;
 
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.classList.toggle('ar',lang==='ar');
- $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v69';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
+ $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v70';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
 function toggleLang(){lang=lang==='ar'?'en':'ar';S.set('lang',lang);applyLang();if(!$('#app').hidden)render();else lockText();}
 $('#langBtn').onclick=toggleLang;$('#lockLang').onclick=toggleLang;
 
@@ -2026,7 +2026,7 @@ function tkOpen(id,fresh,auto){
  const issList=()=>{const out=t('tkIssues').slice();(tk.issues||[]).concat(d.issues).forEach(x=>{if(out.indexOf(x)<0)out.push(x)});return out};
  const added=[];let removed=[];
  const w=document.createElement('div');w.className='tkp';
- w.innerHTML=`<div class="tkbar"><button class="sbt" id="kBack">${t('cancel')}</button><b>${t('tkToday')}</b><button class="sbt" id="kSave" style="font-weight:700">${t('save')}</button></div><div class="tkb" id="kB"></div><input type="file" id="kF" accept="image/*" multiple hidden><input type="file" id="kC" accept="image/*" capture="environment" hidden>`;
+ w.innerHTML=`<div class="tkbar"><button class="sbt" id="kBack">${t('cancel')}</button><b>${t('tkToday')}</b><button class="sbt" id="kSave" style="font-weight:700">${t('save')}</button></div><div class="tkb" id="kB"></div><input type="file" id="kF" accept="image/heic,image/heif,image/jpeg,image/png,image/webp" multiple hidden><input type="file" id="kC" accept="image/*" capture="environment" hidden>`;
  document.body.appendChild(w);const B=w.querySelector('#kB'),F=w.querySelector('#kF'),C=w.querySelector('#kC');let reopen=false;
  const fit=()=>{const vv=window.visualViewport;if(vv){w.style.height=vv.height+'px';w.style.top=vv.offsetTop+'px'}};fit();window.visualViewport&&visualViewport.addEventListener('resize',fit);
  function draw(){const multi=d.places.length>1,many=d.parts.length>1,L=lang==='ar'?'ar':'en';if(a>=d.parts.length)a=0;const p=P();
