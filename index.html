@@ -1230,6 +1230,37 @@ select.cmsel{-webkit-appearance:none;appearance:none;background-image:linear-gra
 .xcin::placeholder{color:#B5B2A8}
 .xclist{overflow:visible}
 </style>
+<style id="sk_v71_dist">
+.dsum{margin:8px 12px 10px;font-family:var(--ui)}
+.dsr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.dsn{color:#4F5967;font-size:15px}.dsn b{font-size:28px;line-height:1.2;color:#1C2430;font-variant-numeric:tabular-nums}
+.dfin{border:0;background:none;color:#0C447C;font-family:var(--ui);font-size:15px;font-weight:600;min-height:44px;padding:0 6px}
+.dsd{margin:8px 0 0;font-size:14px;font-weight:600;color:#27692C}
+.dscr .dseg button{min-height:44px}
+.dscr .fsList{padding:0 12px 12px}
+.drow{display:flex;align-items:center;gap:8px;min-height:64px;border-bottom:1px solid #E7E2D7;font-family:var(--ui)}
+.drm{flex:1;min-width:0;min-height:56px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;border:0;background:none;text-align:start;padding:8px 2px;font-family:var(--ui);color:#1C2430}
+.drm b{font-size:16px;font-weight:600;line-height:1.45}.drm span{font-size:13px;color:#5B6470}
+.drm:active{opacity:.6}
+.drb{flex:none;min-height:44px;min-width:76px;padding:0 14px;border:0;border-radius:12px;background:#E4F2E1;color:#27692C;font-family:var(--ui);font-size:15px;font-weight:700}
+.drb:active{background:#CFE5C8}
+.dub{flex:none;min-height:44px;min-width:44px;border:0;background:none;color:#B3261E;font-family:var(--ui);font-size:14px;padding:0 6px}
+.dgot{flex:none;color:#27692C;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.dnot{flex:none;color:#5B6470;font-size:14px}
+.dgh{font-family:var(--ui);font-size:13px;font-weight:600;color:#7A4208;padding:18px 2px 4px}
+.dnone{text-align:center;padding:28px 16px}
+.dfoot{flex:none;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid #E0DED5}
+.dfoot[hidden],.dundo[hidden]{display:none}
+.dfoot button{width:100%;min-height:48px;border:0;border-radius:12px;background:#E3EDF8;color:#0C447C;font-family:var(--ui);font-size:15px;font-weight:600}
+.dundo{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 12px 8px;padding:4px 14px;min-height:48px;border-radius:12px;background:#1C2430;color:#fff;font-family:var(--ui);font-size:15px}
+.dundo button{border:0;background:none;color:#A9CDF5;font-family:var(--ui);font-size:15px;font-weight:700;min-height:44px;padding:0 6px}
+.fhsheet .fhsub{text-align:center;margin:0}.fhrm{margin:0;text-align:center;font-family:var(--ui);font-size:14px;color:#7A4208}
+.fhsum{display:flex;align-items:baseline;justify-content:center;gap:8px;font-family:var(--ui);color:#4F5967;font-size:15px}.fhsum b{font-size:28px;color:#27692C}
+.fhh{font-family:var(--ui);font-size:14px;font-weight:600;color:#4F5967;margin-top:4px}
+.fhl{background:#fff;border-radius:14px;padding:0 12px}
+.fhrow{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 0;border-bottom:1px solid #EFEBE3;font-family:var(--ui)}.fhrow:last-child{border-bottom:0}
+.fhic{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ECE8DF;color:#5B6470;font-size:14px;font-weight:700}.fhrow.on .fhic{background:#27692C;color:#fff}
+.fhm{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.fhm b{font-size:16px;font-weight:600;color:#1C2430}.fhm span{font-size:13px;color:#5B6470}.fhm em{font-style:normal;font-size:12.5px;color:#7A4208}
+</style>
 <style id="sk_v69_pics">.tkth.tkwait{background:var(--n-surface,#fff);border:1px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center}.tkth.tkwait i{width:22px;height:22px;border-radius:50%;border:2.5px solid #E3EDF8;border-top-color:#0C447C;animation:tkspin .8s linear infinite}@keyframes tkspin{to{transform:rotate(360deg)}}.tkbusy{font-size:13px;color:#0C447C;margin-top:8px}@media (prefers-reduced-motion:reduce){.tkth.tkwait i{animation-duration:2.4s}}</style>
 </head>
 <body>
@@ -1424,7 +1455,7 @@ function todayHome(){const A=lang==='ar',box=$('#today');if(!box)return;
  let h=`<header class="tdhd"><div><span class="tdsub">${esc(dstr)}</span><h1>${X('اليوم','Today')}</h1></div><button type="button" class="tdic" id="tdMenu" aria-label="${X('القائمة والحساب','Menu and account')}">${NI.user}</button></header>
  <div class="tdsync ${au&&!pend?'ok':''}">${NI.cloud}<span>${sync}</span></div>`;
  const st=camp&&typeof cmStats==='function'?cmStats():null,dist=tdLatestDist();
- if(st&&st.fam){const miss=dist?Math.max(0,st.fam-new Set(dist.got||[]).size):null;
+ if(st&&st.fam){const miss=dist?cmGotInfo(dist).miss:null;
   h+=`<div class="tdstats"><button type="button" data-td="fam"><b>${tdN(st.fam)}</b><span>${X('عائلة','families')}</span></button><button type="button" data-td="fam"><b>${tdN(st.ppl)}</b><span>${X('فرد','people')}</span></button>`+
    (miss!=null?`<button type="button" data-td="dist" class="${miss?'warn':''}"><b>${tdN(miss)}</b><span>${X('ما استلموا','not received')}</span></button>`:`<button type="button" data-td="fam"><b>${tdN(st.u5)}</b><span>${X('طفل تحت ٥','under 5')}</span></button>`)+`</div>`}
  h+=`<h2 class="tdh2">${X('شغل اليوم','Today’s work')}</h2><div class="tdcol">`;
@@ -1436,7 +1467,7 @@ function todayHome(){const A=lang==='ar',box=$('#today');if(!box)return;
  else h+=`<article class="tdcard"><div class="tdico tk">${NI.tk}</div><div class="tdbody"><p class="tdt">${X('تكية اليوم','Today’s kitchen')}</p><p class="tds">${X('لسا ما سجّلت طبخة اليوم','Nothing recorded yet today')}</p>
    <div class="tdbtns"><button type="button" class="tdb tint" data-td="tknew">${X('سجّل تكية اليوم','Record today')}</button></div></div></article>`;
  if(camp&&st&&st.fam){
-  if(dist){const got=new Set(dist.got||[]).size,tot=st.fam,pct=tot?Math.min(100,Math.round(got/tot*100)):0;
+  if(dist){const got=cmGotInfo(dist).act.size,tot=st.fam,pct=tot?Math.min(100,Math.round(got/tot*100)):0;
    h+=`<article class="tdcard"><div class="tdico">${NI.pkg}</div><div class="tdbody"><p class="tdt">${esc(dist.what||X('توزيع','Distribution'))}</p>
     <p class="tds">${X('استلم '+tdN(got)+' من '+tdN(tot)+(tot-got>0?' · لسا '+tdN(tot-got)+' عائلة':' · خلصوا كلهم'),got+' of '+tot+' received')}</p>
     <div class="tdbar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
@@ -1477,7 +1508,7 @@ document.addEventListener('click',e=>{const nb=e.target.closest('#bnav [data-nav
 let migrate=true;
 
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.classList.toggle('ar',lang==='ar');
- $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v70';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
+ $('#appName').textContent=t('appName');$('#tagline').textContent=t('tagline')+' · v71';$('#langBtn').textContent=t('langOther');$('#lockLang').textContent=t('langOther');$('#forgotBtn').textContent=t('forgot');$('#cancelPin').textContent=t('cancel');$('#q').placeholder=t('search');$('#storeWarn').textContent=t('storeWarn');}
 function toggleLang(){lang=lang==='ar'?'en':'ar';S.set('lang',lang);applyLang();if(!$('#app').hidden)render();else lockText();}
 $('#langBtn').onclick=toggleLang;$('#lockLang').onclick=toggleLang;
 
@@ -2855,9 +2886,9 @@ function cmFamScreen(){const A=lang==='ar';let selMode=false;const sel=new Set()
   const fb=e.target.closest('[data-flag]');
   if(fb&&!selMode&&cmMode==='fam'){const fam=camp.fam.find(x=>x.id===fb.dataset.flag);if(fam){fam.flag=((fam.flag||0)+1)%4;fam.ts=Date.now();cmSave();fb.className='fsz fl'+fam.flag}return}
   if((r=e.target.closest('[data-pfid]'))){cmFam(r.dataset.pfid);return}
-  if((r=e.target.closest('[data-fid]'))){const id=r.dataset.fid;if(selMode){sel.has(id)?sel.delete(id):sel.add(id);renderList()}else cmFam(id)}});
+  if((r=e.target.closest('[data-fid]'))){const id=r.dataset.fid;if(selMode){sel.has(id)?sel.delete(id):sel.add(id);renderList()}else cmFamHist(id)}});
  w.querySelector('#fsAll').onclick=()=>{const f=cmFamFiltered();if(sel.size>=f.length)sel.clear();else f.forEach(x=>sel.add(x.id));renderList()};
- w.querySelector('#fsDel').onclick=()=>{if(!sel.size)return;confirmSheet(A?'حذف المحدّد':'Delete selected',A?('رح يتحذف '+cmAr(sel.size)+' عائلة من الكشف. ما في تراجع.'):('Delete '+sel.size+' families? This cannot be undone.'),A?'نعم، احذف':'Yes, delete',()=>{const now=Date.now();sel.forEach(id=>{const i=camp.fam.findIndex(x=>x.id===id);if(i>-1)camp.fam[i]={id,ts:now,del:1}});cmSave();sel.clear();selMode=false;updHd();renderList();toast(A?'تم الحذف':'Deleted')})};
+ w.querySelector('#fsDel').onclick=()=>{if(!sel.size)return;confirmSheet(A?'حذف المحدّد':'Delete selected',A?('رح يتحذف '+cmAr(sel.size)+' عائلة من الكشف. بتقدر ترجّعهم بعدين من «كشوفات العائلات».'):('Delete '+sel.size+' families? You can restore them from Family lists.'),A?'نعم، احذف':'Yes, delete',()=>{const now=Date.now();sel.forEach(id=>{const i=camp.fam.findIndex(x=>x.id===id);if(i>-1)camp.fam[i]=Object.assign(clone(camp.fam[i]),{ts:now,del:1})});cmSave();sel.clear();selMode=false;updHd();renderList();toast(A?'تم الحذف':'Deleted')})};
  w.querySelector('#cmfq').addEventListener('input',e=>{cmFQ=e.target.value;renderList()});
  w.querySelectorAll('[data-ff]').forEach(c=>c.onclick=()=>{cmFF=c.dataset.ff;w.querySelectorAll('[data-ff]').forEach(x=>x.classList.toggle('on',x===c));renderList()});
  w.querySelectorAll('[data-fs]').forEach(c=>c.onclick=()=>{cmFS=c.dataset.fs;w.querySelectorAll('[data-fs]').forEach(x=>x.classList.toggle('on',x===c));renderList()});
@@ -3115,10 +3146,38 @@ function cmMsgScreen(list){const A=lang==='ar';
 
 /* ---------- Distribution detail as a dedicated full-screen (contained scroll, no page jump) ---------- */
 
+/* ---------- v71 · مين استلم: ربط الاستلام بالعيلة حتى لو انحذفت ورجعت للكشف برقم داخلي جديد ---------- */
+function cmGotKey(o){const dg=v=>latin(cmId(v)).replace(/\D/g,''),h=dg(o.hid);return h?(cmPoly(o)?h+'|'+(dg(o.hid2)||norm(o.wife||'')):h):''}
+function cmGotName(o){const c=v=>norm(v||'').replace(/\s+/g,' ').trim(),h=c(o.head);return h||c(o.wife)?h+'|'+(cmPoly(o)||!h?c(o.wife):''):''}
+function cmGotIx(){const ix={all:{},key:{},name:{}};camp.fam.forEach(f=>{if(!f)return;ix.all[f.id]=f;if(f.del)return;
+ const k=cmGotKey(f),n=cmGotName(f);if(k&&!ix.key[k])ix.key[k]=f;if(n)ix.name[n]=n in ix.name?null:f});return ix}
+// act = مستلمين بالكشف المعتمد · rm = استلموا وانشالوا من الكشف · unk = استلموا وانمسحت بياناتهم
+function cmGotInfo(d,ix){ix=ix||cmGotIx();const act=new Map(),rm=[],unk=[];
+ new Set(d.got||[]).forEach(id=>{const t=(d.gt&&d.gt[id])||0,rec=ix.all[id];let f=null;
+  if(rec&&!rec.del)f=rec;
+  else if(rec&&(rec.head||rec.wife||rec.hid)){const k=cmGotKey(rec);f=(k&&ix.key[k])||null;if(!f){const c=ix.name[cmGotName(rec)];if(c&&!(k&&cmGotKey(c)))f=c}
+   if(!f){rm.push({f:rec,src:[id],t});return}}
+  else{unk.push({f:{id},src:[id],t,unk:1});return}
+  const e=act.get(f.id);if(e){e.src.push(id);e.t=Math.max(e.t,t)}else act.set(f.id,{f,src:[id],t})});
+ return{act,rm,unk,n:act.size+rm.length+unk.length,miss:cmL('fam').length-act.size}}
+// شو استلمت العيلة من الأول
+function cmFamHist(id){const A=lang==='ar',f=camp.fam.find(x=>x.id===id);if(!f)return;const ix=cmGotIx(),k=cmGotKey(f),got=[],miss=[];
+ cmL('dist').sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(b.ts||0)-(a.ts||0)).forEach(d=>{const G=cmGotInfo(d,ix),e=G.act.get(id)||G.rm.find(x=>x.f.id===id||(k&&cmGotKey(x.f)===k));
+  if(e)got.push({d,t:e.t});else miss.push({d,unk:G.unk.length})});
+ const day=d=>d.date?tkDate(d.date,A?'ar':'en'):'',tot=got.length+miss.length,hid=latin(cmId(f.hid)).replace(/\D/g,'');
+ const sub=[f.tent?(A?'خيمة ':'Tent ')+f.tent:'',cmNum(f.size)?cmNA(cmNum(f.size))+(A?' أفراد':' people'):'',hid?(A?'هوية …':'ID …')+hid.slice(-4):''].filter(Boolean).join(' · ');
+ const row=(o,on)=>`<div class="fhrow${on?' on':''}"><span class="fhic">${on?'✓':'–'}</span><div class="fhm"><b>${esc(o.d.what||(A?'توزيع':'Distribution'))}</b><span>${esc([o.d.org||'',day(o.d)].filter(Boolean).join(' · '))}</span>${!on&&o.unk?`<em>${A?'مش مؤكد: بهالتوزيع في استلام لعيلة انمسح اسمها':'Unsure: this one has a receipt with no name'}</em>`:''}</div>${on&&o.t?`<span class="qrtm">${new Date(o.t).toLocaleTimeString(A?'ar':'en-GB',{hour:'numeric',minute:'2-digit'})}</span>`:''}</div>`;
+ const s=sheet(`<h2 dir="auto">${esc(f.head||f.wife||'')}</h2>${sub?`<p class="hint fhsub">${esc(sub)}</p>`:''}${f.del?`<p class="fhrm">${A?'هالعيلة مش بالكشف المعتمد هلأ':'Not in the approved list now'}</p>`:''}
+  ${tot?`<div class="fhsum"><b>${cmNA(got.length)}</b><span>${A?'استلام من أصل '+cmNA(tot)+(tot>2&&tot<11?' توزيعات':' توزيع'):'received of '+tot+' distributions'}</span></div>`:''}
+  ${got.length?`<div class="fhh">${A?'شو استلمت':'Received'}</div><div class="fhl">${got.map(o=>row(o,1)).join('')}</div>`:`<p class="hint fhsub">${tot?(A?'لسا ما استلمت ولا شي':'Nothing received yet'):(A?'لسا ما في توزيعات مسجّلة':'No distributions yet')}</p>`}
+  ${miss.length?`<div class="fhh">${A?'ما استلمته':'Not received'}</div><div class="fhl">${miss.map(o=>row(o,0)).join('')}</div>`:''}
+  <div class="acts"><button class="b" id="fhC">${t('close')}</button>${f.del?'':`<button class="b pri" id="fhE">${cmCan()?(A?'بيانات العيلة وتعديلها':'Details and edit'):(A?'بيانات العيلة':'Details')}</button>`}</div>`);
+ s.classList.add('fhsheet');s.querySelector('#fhC').onclick=closeSheet;const e=s.querySelector('#fhE');if(e)e.onclick=()=>{closeSheet();cmFam(id)}}
+
 /* ---------- v56 · كشف المستلمين للمنظمة: Excel / PDF / صورة ---------- */
 function cmGotData(d){const A=lang==='ar',ds=(Array.isArray(d)?d:[d]).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.ts||0)-(b.ts||0));
- const by={};ds.forEach(x=>(x.got||[]).forEach(fid=>{(by[fid]=by[fid]||[]).push(x)}));
- const fams=cmL('fam').filter(x=>by[x.id]).sort((a,b)=>String(a.tent||'').localeCompare(String(b.tent||''),'ar',{numeric:true})||String(a.head||'').localeCompare(String(b.head||''),'ar'));
+ const by={},ix=cmGotIx(),recs={},kn=new Map();ds.forEach(x=>{const I=cmGotInfo(x,ix),L=[...I.act.values()].concat(I.rm);kn.set(x,L.length);L.forEach(({f})=>{recs[f.id]=f;(by[f.id]=by[f.id]||[]).push(x)})});
+ const fams=Object.values(recs).sort((a,b)=>String(a.tent||'').localeCompare(String(b.tent||''),'ar',{numeric:true})||String(a.head||'').localeCompare(String(b.head||''),'ar'));
  const FL=CM_FL();
  const cand=[['head',A?'اسم رب الأسرة':'Head of family'],['hid',A?'رقم الهوية':'ID no.'],['wife',FL.wife||(A?'اسم الزوجة':'Spouse')],['hid2',FL.hid2||(A?'هوية الزوجة':'Spouse ID')],['phone',FL.phone||(A?'الجوال':'Phone')],['size',A?'عدد الأفراد':'Members'],['stat',FL.stat||(A?'الحالة الاجتماعية':'Marital status')],['_kind',A?'نوع الاستلام':'Received']];
  const val=(f,k)=>{if(k==='_kind'){const seen=[];by[f.id].forEach(x=>{const w=x.what||'';if(w&&!seen.includes(w))seen.push(w)});return seen.join(A?'، ':', ')}const v=f[k];if(v==null||v==='')return '';return k==='size'?String(cmNum(v)):String(v)};
@@ -3129,11 +3188,11 @@ function cmGotData(d){const A=lang==='ar',ds=(Array.isArray(d)?d:[d]).slice().so
  const whats=uniq(ds.map(x=>x.what||'')),orgs=uniq(ds.map(x=>x.org||'')),dates=uniq(ds.map(x=>x.date||''));
  const dl=x=>tkDate(x,A?'ar':'en');
  const dateTxt=dates.length<=2?dates.map(dl).join(A?' و ':' & '):(A?'من ':'From ')+dl(dates[0])+(A?' إلى ':' to ')+dl(dates[dates.length-1]);
- const kinds=ds.map(x=>({what:x.what||'',n:(x.got||[]).filter(fid=>fams.some(f=>f.id===fid)).length}));
+ const kinds=ds.map(x=>({what:x.what||'',n:kn.get(x)}));
  const title=(A?'كشف المستلمين · ':'Recipients · ')+whats.join(' + ')+(orgs.length?' · '+orgs.join(A?'، ':', '):'')+' · '+dateTxt;
  return {fams,head,rows,ppl,title,cols,ds,whats,orgs,dateTxt,kinds}}
 function cmDistExport(d){const A=lang==='ar',G=cmGotData(d);const many=Array.isArray(d)&&d.length>1;
- if(!G.fams.length){toast(A?'لسا ما في حدا مستلم بهالتوزيع':'No one has received yet');return}
+ if(!G.fams.length){const some=(Array.isArray(d)?d:[d]).some(x=>(x.got||[]).length);toast(some?(A?'اللي استلموا انمسحت أسماؤهم من الكشف، فما في أسماء تتصدّر':'The names were deleted from the list'):(A?'لسا ما في حدا مستلم بهالتوزيع':'No one has received yet'));return}
  cmActionSheet((A?'كشف المستلمين (':'Recipients (')+cmNA(G.fams.length)+(A?' أسرة':' families')+(many?(A?' · ':' · ')+cmNA(d.length)+(A?' توزيعات':' distributions'):'')+')',[
   {label:A?'صورة كشف (للواتساب)':'Image (for WhatsApp)',onClick:()=>cmDistImage(d)},
   {label:A?'ملف Excel (كل البيانات)':'Excel file (all data)',onClick:()=>{const si=G.cols.findIndex(c=>c[0]==='size');cmXlsx(G.title,G.head,G.rows.map(r=>r.map((v,i)=>i===si&&v!==''&&!isNaN(+v)?+v:v)))}}])}
@@ -3398,7 +3457,7 @@ const cmPhone=v=>{let d=latin(String(v==null?'':v)).replace(/\.0+$/,'').replace(
 const cmId=v=>{let s=String(v==null?'':v).trim();if(typeof v==='number')s=String(Math.round(v));s=latin(s).replace(/\.0+$/,'');return s};
 const cmAr=n=>lang==='ar'?Number(n||0).toLocaleString('ar-EG'):String(n||0);
 function cmPut(k,rec){rec.ts=Date.now();const i=camp[k].findIndex(x=>x.id===rec.id);if(i>-1)camp[k][i]=rec;else camp[k].push(rec);cmSave()}
-function cmDel(k,id){const i=camp[k].findIndex(x=>x.id===id);if(i>-1)camp[k][i]={id,ts:Date.now(),del:1};cmSave()}
+function cmDel(k,id){const i=camp[k].findIndex(x=>x.id===id);if(i>-1)camp[k][i]=Object.assign(k==='fam'?clone(camp[k][i]):{id},{ts:Date.now(),del:1});cmSave()}
 function cmSave(){camp.lt=Date.now();if(!S.set('camp',camp))$('#storeWarn').hidden=false;cmTakiya();cmKick()}
 function cmTakiya(){try{if(!tk||!Array.isArray(tk.camps))return;const key=norm('منتزه الحياة'),c=tk.camps.find(x=>norm(x.name).includes(key));if(!c)return;const f=cmL('fam'),fam=String(f.length),ppl=String(f.reduce((a,x)=>a+cmNum(x.size),0));if(c.fam!==fam||c.people!==ppl){c.fam=fam;c.people=ppl;tkSave()}}catch(e){}}
 function cmStats(){const f=cmL('fam'),s=k=>f.reduce((a,x)=>a+cmNum(x[k]),0);
@@ -3435,7 +3494,7 @@ async function cmSync(say){if(cmBusy||!cmOn()||!camp)return;if(!camp.cid&&!camp.
    const pre=doc&&doc.updateTime?'?currentDocument.updateTime='+encodeURIComponent(doc.updateTime):'?currentDocument.exists=false';
    try{await fsReq('PATCH',cmP('camps/'+camp.cid+'/data/main')+pre,{fields:{s:sv(body),t:{integerValue:String(Date.now())}}});break}catch(e){if(!/FS(400|409|412)/.test(e.message))throw e}}
   if(camp.role==='admin'){try{const r=await fsReq('GET',cmP('camps/'+camp.cid+'/requests'));camp.reqs=((r&&r.documents)||[]).map(d=>({uid:d.name.split('/').pop(),name:(d.fields.name||{}).stringValue||'',email:(d.fields.email||{}).stringValue||''}));camp.reqN=camp.reqs.length}catch(e){}}
-  S.set('camp',camp);cmTakiya();cmLast=Date.now();cmSt('ok');if(say)toast(X('تمت المزامنة','Synced'));if(tab===7&&!document.querySelector('.cmov')&&ov.hidden)render()}
+  S.set('camp',camp);cmTakiya();window.__distRefresh&&window.__distRefresh();cmLast=Date.now();cmSt('ok');if(say)toast(X('تمت المزامنة','Synced'));if(tab===7&&!document.querySelector('.cmov')&&ov.hidden)render()}
  catch(e){cmSt(e.message==='NET'?'off':'err');if(say)toast(e.message==='NET'?X('ما في نت','No internet'):X('ما زبط، جرّب كمان شوي','Failed, try again'))}
  finally{cmBusy=false}}
 setInterval(()=>{if(!document.hidden&&camp&&(camp.cid||camp.pend)&&!$('#app').hidden&&Date.now()-cmLast>(tab===7?60000:300000))cmSync()},30000);
@@ -3581,8 +3640,8 @@ function cmComV(){const c=cmL('com'),filled=new Set(c.map(x=>x.role));
  return `<div class="cd tape wide"><div class="rphead">${X('أعضاء اللجنة','Committee')}</div>${rows}${cmCan()?empty:''}</div><div class="cd tape wide"><div class="rphead">${X('الاجتماعات والقرارات','Meetings and decisions')}</div>${mt||`<p class="hint">${X('اكتب بعد كل اجتماع: شو قررتوا ومين مسؤول عن شو.','After each meeting write what you decided and who does what.')}</p>`}${cmCan()?`<button class="mini" data-cmnewmeet="1" style="width:100%;justify-content:center;margin-top:6px">+ ${X('اجتماع جديد','New meeting')}</button>`:''}</div>`}
 function cmOrgV(){const o=cmL('org').sort((a,b)=>String(a.name).localeCompare(String(b.name),'ar')),W=WD();
  return `<div class="cd tape wide">${o.length?o.map(x=>`<div class="trow tap" data-cmorg="${x.id}" role="button" tabindex="0"><div class="m"><b>${esc(x.name)}</b><span>${esc([x.service,(x.days||[]).map(d=>W[d]).join('، '),x.last?X('آخر زيارة ','last visit ')+tkDate(x.last,lang==='ar'?'ar':'en').replace(/ \d{4}$/,''):''].filter(Boolean).join(' · '))}</span></div>${cmTel(x.phone)}</div>`).join(''):`<p class="hint">${X('سجّل كل منظمة أو جمعية بتخدم المخيم: شو بتقدّم، وبأي أيام، ورقم المسؤول. اضغط +','Add every organization serving the camp. Tap +')}</p>`}</div>`}
-function cmDistV(){const d=cmL('dist').sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.ts-a.ts),n=cmL('fam').length;
- return `<div class="cd tape wide">${d.length?cmDSelBar():''}${d.length?d.map(x=>{const g=(x.got||[]).length;const on=!!(cmDSel&&cmDSel.has(x.id));return `<div class="trow tap${cmDSel?' dsel':''}${on?' dson':''}" data-cmdist="${x.id}" data-done="${x.done?1:0}" role="button" tabindex="0"><div class="m"><b>${esc(x.what)}${x.org?' · '+esc(x.org):''}</b><span>${esc(x.date?tkDate(x.date,lang==='ar'?'ar':'en'):'')}</span></div>${x.done?`<em class="cmtag dnb">✓ ${X('خلص','Done')} · ${cmAr(g)} ${X('استلموا','received')}</em>`:cmBadge(cmAr(g)+X(' من ',' of ')+cmAr(n),g>=n&&n?'g':'a')}</div>`}).join(''):`<p class="hint">${X('كل ما يجي توزيع (طرود، بطانيات، مي…) اعمله هون وأشّر على كل عيلة استلمت. هيك بتعرف مين لسا ما أخذ.','Record each distribution and tick who received.')}</p>`}</div>`}
+function cmDistV(){const d=cmL('dist').sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.ts-a.ts),n=cmL('fam').length,ix=cmGotIx();
+ return `<div class="cd tape wide">${d.length?cmDSelBar():''}${d.length?d.map(x=>{const I=cmGotInfo(x,ix),g=I.n;const on=!!(cmDSel&&cmDSel.has(x.id));return `<div class="trow tap${cmDSel?' dsel':''}${on?' dson':''}" data-cmdist="${x.id}" data-done="${x.done?1:0}" role="button" tabindex="0"><div class="m"><b>${esc(x.what)}${x.org?' · '+esc(x.org):''}</b><span>${esc(x.date?tkDate(x.date,lang==='ar'?'ar':'en'):'')}</span></div>${x.done?`<em class="cmtag dnb">✓ ${X('خلص','Done')} · ${cmAr(g)} ${X('استلموا','received')}</em>`:cmBadge(cmAr(g)+X(' من ',' of ')+cmAr(g+I.miss),!I.miss&&n?'g':'a')}</div>`}).join(''):`<p class="hint">${X('كل ما يجي توزيع (طرود، بطانيات، مي…) اعمله هون وأشّر على كل عيلة استلمت. هيك بتعرف مين لسا ما أخذ.','Record each distribution and tick who received.')}</p>`}</div>`}
 function cmDist1V(q){const d=camp.dist.find(x=>x.id===cmDistId&&!x.del);if(!d){cmView='dist';return cmDistV()}const got=new Set(d.got||[]);let f=cmL('fam');if(q)f=f.filter(x=>norm([x.head,x.wife,x.hid,x.tent].join(' ')).includes(q));
  f.sort((a,b)=>String(a.tent||'').localeCompare(String(b.tent||''),'ar',{numeric:true})||String(a.head||'').localeCompare(String(b.head||''),'ar'));
  const miss=cmL('fam').filter(x=>!got.has(x.id)).length;
@@ -3601,7 +3660,7 @@ function cmRepText(st){const A=lang==='ar',d=tkDate(ymd(new Date()),A?'ar':'en')
  return [X('تقرير ','Report · ')+camp.info.name,camp.info.area||'',d,'',X('العائلات: ','Families: ')+st.fam+X(' · الأفراد: ',' · People: ')+st.ppl,X('أطفال تحت ٥: ','Under 5: ')+st.u5+X(' · كبار سن: ',' · Elderly: ')+st.old,X('حوامل ومرضعات: ','Pregnant/nursing: ')+st.preg+X(' · إعاقة أو مرض مزمن: ',' · Disability: ')+st.dis,
   st.mv?X('حركة آخر ٧ أيام: ','Movement (7 days): ')+(st.mv>0?'+':'')+st.mv+X(' عيلة',' families'):'',
   cmTop3().length?'\n'+X('أهم الاحتياجات:','Top needs:')+'\n'+cmTop3().map((x,i)=>(i+1)+'. '+x).join('\n'):'',
-  dist.length?'\n'+X('آخر التوزيعات:','Latest distributions:')+'\n'+dist.map(x=>'• '+x.what+(x.org?' ('+x.org+')':'')+' · '+(x.got||[]).length+'/'+n).join('\n'):'',
+  dist.length?'\n'+X('آخر التوزيعات:','Latest distributions:')+'\n'+dist.map(x=>'• '+x.what+(x.org?' ('+x.org+')':'')+' · '+cmGotInfo(x).act.size+'/'+n).join('\n'):'',
   '',X('المندوب: ','Rep: ')+(rep.name||'')+(rep.phone?' · '+rep.phone:'')].filter(x=>x!=='').join('\n')}
 function cmRepV(st){const txt=cmRepText(st);return `<div class="cd tape wide"><div class="rphead">${X('تقرير المخيم','Camp report')}</div><div class="cmrep" dir="auto">${esc(txt)}</div>
  <div class="pact" style="gap:8px;margin-top:10px"><button class="mini wa" data-cmrep="1" style="flex:1;justify-content:center">${X('إرسال التقرير','Send report')}</button><button class="mini" data-cmexp="1" style="flex:1;justify-content:center">${X('الكشف إكسل','Excel list')}</button></div></div>`}
@@ -3694,14 +3753,14 @@ function cmNeed(id,kind){const ex=id?camp.need.find(x=>x.id===id):null,n=ex?clon
 function cmInfo(){const s=sheet(`<h2>${X('بيانات المخيم','Camp details')}</h2>${cmF('kN',X('اسم المخيم','Camp name'),camp.info.name)}${cmF('kA',X('عنوان المخيم','Camp address'),camp.info.area)}<div class="cm2">${cmF('kR',X('اسم مندوب المخيم','Camp rep name'),(camp.info||{}).repName||cmRep().name)}${cmF('kP',X('جوال المندوب','Rep phone'),(camp.info||{}).repPhone||cmRep().phone,{num:1,dir:'ltr',type:'tel'})}</div><p class="hint" style="font-size:12px">${X('هدول بيطلعوا فوق بكل كشف بتصدّره (إكسل و PDF).','These appear at the top of every exported list.')}</p><div class="acts"><button class="b" id="iClose">${t('cancel')}</button><button class="b pri" id="kOk">${t('save')}</button></div>`);
  s.querySelector('#iClose').onclick=closeSheet;s.querySelector('#kOk').onclick=()=>{const n=cmV(s,'kN');if(!n)return;camp.info=Object.assign({},camp.info,{name:n,area:cmV(s,'kA'),repName:cmV(s,'kR'),repPhone:cmPhone(cmV(s,'kP')),ts:Date.now()});cmSave();closeSheet();render()}}
 function cmAdd(){if(!cmCan())return;if(cmView==='com')cmCom(null);else if(cmView==='org')cmOrg(null);else if(cmView==='dist'||cmView==='dist1')cmDist(null);else if(cmView==='need')cmNeed(null,'need');else cmFam(null)}
-function cmMissing(){const d=camp.dist.find(x=>x.id===cmDistId);if(!d)return;const got=new Set(d.got||[]),miss=cmL('fam').filter(x=>!got.has(x.id)).sort((a,b)=>String(a.tent||'').localeCompare(String(b.tent||''),'ar',{numeric:true}));
+function cmMissing(){const d=camp.dist.find(x=>x.id===cmDistId);if(!d)return;const got=cmGotInfo(d).act,miss=cmL('fam').filter(x=>!got.has(x.id)).sort((a,b)=>String(a.tent||'').localeCompare(String(b.tent||''),'ar',{numeric:true}));
  shareRaw([d.what+(d.org?' · '+d.org:'')+' · '+tkDate(d.date,lang==='ar'?'ar':'en'),X('لسا ما استلموا ('+miss.length+'):','Not received yet ('+miss.length+'):'),'',...miss.map((x,i)=>(i+1)+'. '+(x.head||x.wife)+(x.tent?X(' · خيمة ',' · tent ')+x.tent:'')+(x.phone?' · '+x.phone:''))].join('\n'))}
 function cmPick(){const i=document.createElement('input');i.type='file';i.accept='.xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel';i.onchange=()=>{const f=i.files&&i.files[0];if(f)cmImport(f)};i.click()}
 $('#grid').addEventListener('click',e=>{if(tab!==7)return;const g=(a)=>e.target.closest('['+a+']');let b;
  if((b=g('data-cmff'))){cmFF=b.dataset.cmff;b.parentNode.querySelectorAll('.fchip').forEach(c=>c.classList.toggle('on',c===b));const L=document.getElementById('cmflist');if(L)L.innerHTML=cmFamListHTML();return}
  if((b=g('data-cmfs'))){cmFS=b.dataset.cmfs;b.parentNode.querySelectorAll('.fchip').forEach(c=>c.classList.toggle('on',c===b));const L=document.getElementById('cmflist');if(L)L.innerHTML=cmFamListHTML();return}
  if((b=g('data-cmv'))){if(b.dataset.cmv==='fam'){cmFamScreen();return}if(b.dataset.cmv==='saved'){cmListsScreen();return}cmView=b.dataset.cmv;render();return}
- if((b=g('data-cmfam'))){cmFam(b.dataset.cmfam);return}
+ if((b=g('data-cmfam'))){cmFamHist(b.dataset.cmfam);return}
  if((b=g('data-cmcom'))){cmCom(b.dataset.cmcom);return}
  if((b=g('data-cmrole'))){cmCom(null,b.dataset.cmrole);return}
  if((b=g('data-cmmeet'))){cmMeet(b.dataset.cmmeet);return}
@@ -3944,44 +4003,68 @@ function famMatch(x,q){const t=String(q||'').trim();if(!t)return true;const dq=q
  return norm([x.head,x.wife,x.hid,x.tent].join(' ')).includes(norm(t))}
 
 cmDistScreen=function(id){const A=lang==='ar';cmDistId=id;
- const d=camp.dist.find(x=>x.id===id&&!x.del);if(!d){toast(A?'التوزيع غير موجود':'Not found');return}
- let q='';let fv=d.done?'got':'all';
- const w=document.createElement('div');w.className='tkp famscr';
+ let d=camp.dist.find(x=>x.id===id&&!x.del);if(!d){toast(A?'التوزيع غير موجود':'Not found');return}
+ // المزامنة والتعديل بيبدّلوا سجل التوزيع، فلازم نرجع نجيبه قبل كل حركة
+ const live=()=>{d=camp.dist.find(x=>x.id===id&&!x.del)||d;return d};
+ document.querySelectorAll('.tkp.dscr').forEach(e=>e.remove());
+ let q='',fv=d.done?'got':'miss',G=null,undoT=0;
+ const w=document.createElement('div');w.className='tkp famscr dscr';
  w.innerHTML=`<div class="fsHd">`
-  +`<div class="tkbar"><button class="sbt" id="dBack">${A?'رجوع':'Back'}</button><b>${esc(d.what||'')}</b>${cmCan()?`<button class="sbt" id="dEdit">${A?'تعديل':'Edit'}</button>`:'<span style="width:46px"></span>'}</div>`
-  +`<div id="dDone"></div>`+`<div class="fcount" id="dCnt" style="margin:0 10px 6px"></div>`+`<div class="dseg" id="dSeg"></div>`
-  +`<div class="qrsr dqsr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="in" id="dq" dir="auto" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="${A?'آخر ٤ أرقام من الهوية، أو الاسم…':'Last 4 ID digits, or name…'}" aria-label="${A?'بحث سريع للاستلام':'Quick receive search'}"><button type="button" class="dqx" id="dqx" aria-label="${A?'مسح':'Clear'}" hidden>✕</button></div>`
-  +`<div class="dexrow"><button type="button" class="dexp" id="dExp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>${A?'كشف المستلمين':'Recipients list'}</button><button type="button" class="sbt sm" id="dMiss">${A?'مين لسا ما استلم':'Who is missing'}</button></div></div>`
-  +`<div class="fsList" id="dList" aria-live="polite"></div>`;
- document.body.appendChild(w);const fit=panelFit(w),listEl=w.querySelector('#dList'),qin=w.querySelector('#dq'),qx=w.querySelector('#dqx');
- function fams(){const gs=new Set(d.got||[]);let f=cmL('fam');if(!q.trim()){if(fv==='got')f=f.filter(x=>gs.has(x.id));else if(fv==='miss')f=f.filter(x=>!gs.has(x.id))}else f=f.filter(x=>famMatch(x,q));
-  return f.sort((a,b)=>String(a.tent||'').localeCompare(String(b.tent||''),'ar',{numeric:true})||String(a.head||'').localeCompare(String(b.head||''),'ar'))}
- const rowHTML=x=>{const got=(d.got||[]).includes(x.id),tm=gotTime(d,x.id),hid=qid(x.hid),sub=[cmPoly(x)&&x.wife?(A?'زوجة: ':'Wife: ')+x.wife:'',x.tent?(A?'خيمة ':'Tent ')+x.tent:'',x.size?cmNA(cmNum(x.size))+(A?' أفراد':' ppl'):'',q.trim()&&hid?(A?'هوية …':'ID …')+hid.slice(-4):''].filter(Boolean).join(' · ');
-  if(q.trim())return `<div class="qrrow dqrow${got?' dup':''}" data-got="${x.id}"><div class="m"><b>${esc(x.head||x.wife||'')}</b>${sub?`<span>${sub}</span>`:''}${got?`<em>⚠️ ${tm?(A?'استلم الساعة ':'Received at ')+hm(tm):(A?'مستلم من قبل':'Already received')}</em>`:''}</div>${got?`<button type="button" class="qrbtn undo">${A?'تراجع':'Undo'}</button>`:`<button type="button" class="qrbtn">✓ ${A?'استلم':'Received'}</button>`}</div>`;
-  return `<div class="frow${got?' gotit':''}" data-got="${x.id}" role="button" tabindex="0"><span class="dchk${got?' on':''}">${got?'✓':''}</span><div class="fm"><b>${esc(x.head||x.wife||'')}</b>${sub?`<span>${sub}</span>`:''}</div>${got&&tm?`<span class="qrtm">${hm(tm)}</span>`:''}</div>`};
- function cnt(){const got=(d.got||[]).length,miss=cmL('fam').length-got;w.querySelector('#dCnt').textContent=(A?'استلموا ':'Received ')+cmNA(got)+(A?'   —   لسا ':'   left ')+cmNA(miss);
-  const sb=(k,l,n)=>`<button type="button" class="${fv===k?'on':''}" data-fv="${k}">${l} <i>${cmNA(n)}</i></button>`;
-  w.querySelector('#dSeg').innerHTML=sb('got',A?'استلموا':'Received',got)+sb('miss',A?'لسا':'Missing',miss)+sb('all',A?'الكل':'All',got+miss);
-  const dn=w.querySelector('#dDone');
-  dn.innerHTML=d.done?`<div class="ddone on"><span>✓ ${A?'التوزيع خلص':'Distribution finished'}${d.doneAt?' · '+esc(tkDate(d.doneAt,A?'ar':'en')):''}</span>${cmCan()?`<button type="button" id="dReopen">${A?'فتح من جديد':'Reopen'}</button>`:''}</div>`
-   :(cmCan()?`<button type="button" class="ddone" id="dFinish">✓ ${A?'إنهاء التوزيع':'Mark as finished'}</button>`:'')}
- function draw(){const f=fams();qx.hidden=!q;listEl.innerHTML=f.length?f.map(rowHTML).join(''):`<p class="hint" style="text-align:center;padding:24px">${q.trim()?(A?'ما لقيت حدا بهالرقم أو الاسم. تأكد من الرقم، أو جرّب الاسم.':'No match. Check the number or try the name.'):(A?'ما في نتائج':'No results')}</p>`;cnt()}
+  +`<div class="tkbar"><button class="sbt" id="dBack">${A?'رجوع':'Back'}</button><b id="dTtl"></b>${cmCan()?`<button class="sbt" id="dEdit">${A?'تعديل':'Edit'}</button>`:'<span style="width:46px"></span>'}</div>`
+  +`<div class="dsum" id="dSum"></div><div class="dseg" id="dSeg"></div>`
+  +`<div class="qrsr dqsr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="in" id="dq" dir="auto" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="${A?'آخر ٤ أرقام من الهوية، أو الاسم…':'Last 4 ID digits, or name…'}" aria-label="${A?'بحث سريع للاستلام':'Quick receive search'}"><button type="button" class="dqx" id="dqx" aria-label="${A?'مسح':'Clear'}" hidden>✕</button></div></div>`
+  +`<div class="fsList" id="dList"></div><div class="dundo" id="dUndo" role="status" hidden></div><div class="dfoot" id="dFoot"></div>`;
+ document.body.appendChild(w);const fit=panelFit(w),$w=x=>w.querySelector(x),listEl=$w('#dList'),qin=$w('#dq'),qx=$w('#dqx'),un=$w('#dUndo');
+ const nameOf=f=>f.head||f.wife||(f.hid?(A?'هوية ':'ID ')+f.hid:'');
+ const byTent=(a,b)=>String(a.f.tent||'').localeCompare(String(b.f.tent||''),'ar',{numeric:true})||String(a.f.head||'').localeCompare(String(b.f.head||''),'ar');
+ const byTime=(a,b)=>(b.t||0)-(a.t||0)||byTent(a,b);
+ const missing=()=>cmL('fam').filter(f=>!G.act.has(f.id)).map(f=>({f}));
+ function find(fid){return G.act.get(fid)||G.rm.concat(G.unk).find(e=>e.f.id===fid)||null}
+ function hits(){return [...G.act.values()].concat(G.rm,missing()).filter(e=>famMatch(e.f,q)).sort(byTent)}
+ const row=e=>{const f=e.f,got=!!e.src,edit=cmCan()&&!d.done,nm=e.unk?(A?'عيلة انحذفت من الكشف':'Deleted family'):nameOf(f),hid=qid(f.hid);
+  const sub=e.unk?(A?'اسمها ما عاد محفوظ':'Name no longer saved'):[cmPoly(f)&&f.wife?(A?'زوجة: ':'Wife: ')+f.wife:'',f.tent?(A?'خيمة ':'Tent ')+f.tent:'',cmNum(f.size)?cmNA(cmNum(f.size))+(A?' أفراد':' ppl'):'',q.trim()&&hid?(A?'هوية …':'ID …')+hid.slice(-4):''].filter(Boolean).join(' · ');
+  const st=got?`<span class="dgot">✓ ${e.t?hm(e.t):(A?'استلم':'Received')}</span>`:(edit?'':`<span class="dnot">${A?'لسا':'Left'}</span>`);
+  return `<div class="drow${got?' got':''}"><button type="button" class="drm" ${e.unk?'disabled':`data-hist="${esc(f.id)}"`}><b dir="auto">${esc(nm)}</b>${sub?`<span>${esc(sub)}</span>`:''}</button>${st}${edit?(got?`<button type="button" class="dub" data-undo="${esc(f.id)}">${A?'إلغاء':'Undo'}</button>`:`<button type="button" class="drb" data-got="${esc(f.id)}">${A?'استلم':'Received'}</button>`):''}</div>`};
+ const none=x=>`<p class="hint dnone">${x}</p>`,rmHead=()=>`<div class="dgh">${A?'استلموا، بس مش بالكشف المعتمد هلأ':'Received, not in the approved list now'}</div>`;
+ function listHTML(){
+  if(q.trim()){const f=hits();return f.length?f.map(row).join(''):none(A?'ما لقيت حدا بهالرقم أو الاسم. تأكد من الرقم، أو جرّب الاسم.':'No match. Check the number or try the name.')}
+  const gone=G.rm.concat(G.unk).sort(byTime),act=[...G.act.values()],tail=gone.length?rmHead()+gone.map(row).join(''):'';
+  if(fv==='miss'){const m=missing().sort(byTent);return m.length?m.map(row).join(''):none(cmL('fam').length?(A?'الكل استلم ✓':'Everyone received ✓'):(A?'لسا ما في عائلات بالكشف المعتمد':'No families yet'))}
+  if(fv==='got')return G.n?act.sort(byTime).map(row).join('')+tail:none(A?'لسا ما حدا استلم':'No one has received yet');
+  return act.concat(missing()).sort(byTent).map(row).join('')+tail||none(A?'لسا ما في عائلات بالكشف المعتمد':'No families yet')}
+ function draw(){live();G=cmGotInfo(d);const tot=G.n+G.miss,pct=tot?Math.round(G.n/tot*100):0;
+  $w('#dTtl').textContent=d.what||'';qx.hidden=!q;
+  $w('#dSum').innerHTML=`<div class="dsr"><div class="dsn"><b>${cmNA(G.n)}</b> <span>${A?'استلموا من '+cmNA(tot):'of '+tot+' received'}</span></div>`
+   +(cmCan()?`<button type="button" class="dfin" id="${d.done?'dReopen':'dFinish'}">${d.done?(A?'فتح من جديد':'Reopen'):(A?'إنهاء التوزيع':'Finish')}</button>`:'')+`</div>`
+   +`<div class="qrprog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${A?'نسبة الاستلام':'Progress'}"><span style="width:${pct}%"></span></div>`
+   +(d.done?`<p class="dsd">✓ ${A?'التوزيع خلص':'Finished'}${d.doneAt?' · '+esc(tkDate(d.doneAt,A?'ar':'en')):''}</p>`:'');
+  const sb=(k,l,n)=>`<button type="button" class="${fv===k?'on':''}" aria-pressed="${fv===k}" data-fv="${k}">${l} <i>${cmNA(n)}</i></button>`;
+  $w('#dSeg').innerHTML=sb('miss',A?'لسا':'Left',G.miss)+sb('got',A?'استلموا':'Received',G.n)+sb('all',A?'الكل':'All',tot);
+  listEl.innerHTML=listHTML();
+  const share=fv==='miss'?G.miss>0:G.n>0;$w('#dFoot').innerHTML=share&&!q?(fv==='miss'?`<button type="button" id="dMiss">${A?'ابعت أسماء اللي لسا':'Send who is left'}</button>`:`<button type="button" id="dExp">${A?'كشف المستلمين (صورة أو إكسل)':'Recipients list (image or Excel)'}</button>`):'';
+  $w('#dFoot').hidden=!(share&&!q)}
  draw();
- function close(){window.__distRefresh=null;window.visualViewport&&visualViewport.removeEventListener('resize',fit);w.classList.remove('open');setTimeout(()=>w.remove(),350);render()}
- w.querySelector('#dBack').onclick=close;
- const ed=w.querySelector('#dEdit');if(ed)ed.onclick=()=>{if(cmCan())cmDist(d.id)};
- w.querySelector('#dMiss').onclick=()=>cmMissing();w.addEventListener('click',e=>{const sg=e.target.closest('[data-fv]');if(sg){fv=sg.dataset.fv;if(q){q='';qin.value=''}draw();listEl.scrollTop=0;return}
-  if(e.target.closest('#dFinish')){if(!cmCan())return;d.done=true;d.doneAt=ymd(new Date());d.ts=Date.now();cmSave();fv='got';draw();toast(A?'تمام، سكّرت التوزيع ✓':'Marked as finished ✓');return}
-  if(e.target.closest('#dReopen')){if(!cmCan())return;d.done=false;d.doneAt='';d.ts=Date.now();cmSave();fv='all';draw();return}});w.querySelector('#dExp').onclick=()=>cmDistExport(d);
+ function hideUndo(){clearTimeout(undoT);un.hidden=true}
+ function close(){hideUndo();window.__distRefresh=null;window.visualViewport&&visualViewport.removeEventListener('resize',fit);w.classList.remove('open');setTimeout(()=>w.remove(),350);render()}
+ function drop(e){live();e.src.forEach(x=>setGot(d,x,false))}
+ function mark(fid){live();G=cmGotInfo(d);if(d.done||!cmCan()||G.act.has(fid))return;setGot(d,fid,true);const f=cmL('fam').find(x=>x.id===fid);
+  if(q){q='';qin.value='';qin.focus()}draw();
+  un.innerHTML=`<span>✓ ${esc(f?nameOf(f):'')} ${A?'استلم':'received'}</span><button type="button">${A?'تراجع':'Undo'}</button>`;un.hidden=false;clearTimeout(undoT);undoT=setTimeout(hideUndo,5000);
+  un.querySelector('button').onclick=()=>{hideUndo();live();setGot(d,fid,false);draw()}}
+ $w('#dBack').onclick=close;
+ const ed=$w('#dEdit');if(ed)ed.onclick=()=>{if(cmCan())cmDist(id)};
+ w.addEventListener('click',e=>{const g=x=>e.target.closest(x);let b;
+  if((b=g('[data-fv]'))){fv=b.dataset.fv;q='';qin.value='';draw();listEl.scrollTop=0;return}
+  if(g('#dFinish')||g('#dReopen')){if(!cmCan())return;live();const on=!!g('#dFinish');d.done=on;d.doneAt=on?ymd(new Date()):'';d.ts=Date.now();cmSave();hideUndo();fv=on?'got':'miss';draw();listEl.scrollTop=0;if(on)toast(A?'تمام، سكّرت التوزيع ✓':'Marked as finished ✓');return}
+  if(g('#dMiss')){cmDistId=id;cmMissing();return}
+  if(g('#dExp')){cmDistExport(live());return}
+  if((b=g('[data-got]'))){mark(b.dataset.got);return}
+  if((b=g('[data-undo]'))){const x=find(b.dataset.undo);if(!x)return;const nm=x.unk?(A?'عيلة انحذفت من الكشف':'Deleted family'):nameOf(x.f);
+   confirmSheet(A?'إلغاء الاستلام':'Undo receipt',A?(nm+(x.t?' استلم الساعة '+hm(x.t):' مسجّل إنه استلم')+'. متأكد بدك تلغي؟'):(nm+(x.t?' received at '+hm(x.t):' is marked received')+'. Undo?'),A?'ألغِ الاستلام':'Undo',()=>{drop(x);draw()});return}
+  if((b=g('[data-hist]')))cmFamHist(b.dataset.hist)});
  qin.addEventListener('input',e=>{q=e.target.value;draw()});
  qx.onclick=()=>{q='';qin.value='';draw();qin.focus()};
- qin.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const f=q.trim()?fams():[];if(f.length===1&&!(d.got||[]).includes(f[0].id)){e.preventDefault();mark(f[0].id)}});
- function mark(fid){setGot(d,fid,true);const f=cmL('fam').find(x=>x.id===fid);toast('✓ '+(f?(f.head||f.wife||''):'')+(A?' استلم':' received'));
-  if(q){q='';qin.value='';qin.focus()}draw()}
- listEl.addEventListener('click',e=>{const b=e.target.closest('[data-got]');if(!b)return;if(!cmCan()){toast(A?'ما عندك صلاحية':'No permission');return}if(d.done){toast(A?'التوزيع خالص. اكبس «فتح من جديد» إذا بدك تعدّل':'Finished. Reopen it to change ticks');return}
-  const fid=b.dataset.got;if(!(d.got||[]).includes(fid)){mark(fid);return}
-  const f=cmL('fam').find(x=>x.id===fid),nm=f?(f.head||f.wife||''):'',tm=gotTime(d,fid);
-  confirmSheet(A?'إلغاء الاستلام':'Undo receipt',A?(nm+(tm?' استلم الساعة '+hm(tm):' مسجّل إنه استلم')+'. متأكد بدك تلغي؟'):(nm+(tm?' received at '+hm(tm):' is marked received')+'. Undo?'),A?'ألغِ الاستلام':'Undo',()=>{setGot(d,fid,false);draw()})});
+ qin.addEventListener('keydown',e=>{if(e.key!=='Enter'||!q.trim())return;const f=hits();if(f.length===1&&!f[0].src){e.preventDefault();mark(f[0].f.id)}});
  window.__distRefresh=draw;
  requestAnimationFrame(()=>w.classList.add('open'))};
 })();
