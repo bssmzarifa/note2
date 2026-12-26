@@ -1258,6 +1258,7 @@ select.cmsel{-webkit-appearance:none;appearance:none;background-image:linear-gra
 .fhh{font-family:var(--ui);font-size:14px;font-weight:600;color:#4F5967;margin-top:4px}
 .fhl{background:#fff;border-radius:14px;padding:0 12px}
 .fhrow{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 0;border-bottom:1px solid #EFEBE3;font-family:var(--ui)}.fhrow:last-child{border-bottom:0}
+.fgrp .fhbox{padding:0;border-radius:0}.fhn{color:#0C447C}
 .fhic{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ECE8DF;color:#5B6470;font-size:14px;font-weight:700}.fhrow.on .fhic{background:#27692C;color:#fff}
 .fhm{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.fhm b{font-size:16px;font-weight:600;color:#1C2430}.fhm span{font-size:13px;color:#5B6470}.fhm em{font-style:normal;font-size:12.5px;color:#7A4208}
 </style>
@@ -2886,7 +2887,7 @@ function cmFamScreen(){const A=lang==='ar';let selMode=false;const sel=new Set()
   const fb=e.target.closest('[data-flag]');
   if(fb&&!selMode&&cmMode==='fam'){const fam=camp.fam.find(x=>x.id===fb.dataset.flag);if(fam){fam.flag=((fam.flag||0)+1)%4;fam.ts=Date.now();cmSave();fb.className='fsz fl'+fam.flag}return}
   if((r=e.target.closest('[data-pfid]'))){cmFam(r.dataset.pfid);return}
-  if((r=e.target.closest('[data-fid]'))){const id=r.dataset.fid;if(selMode){sel.has(id)?sel.delete(id):sel.add(id);renderList()}else cmFamHist(id)}});
+  if((r=e.target.closest('[data-fid]'))){const id=r.dataset.fid;if(selMode){sel.has(id)?sel.delete(id):sel.add(id);renderList()}else cmFam(id)}});
  w.querySelector('#fsAll').onclick=()=>{const f=cmFamFiltered();if(sel.size>=f.length)sel.clear();else f.forEach(x=>sel.add(x.id));renderList()};
  w.querySelector('#fsDel').onclick=()=>{if(!sel.size)return;confirmSheet(A?'حذف المحدّد':'Delete selected',A?('رح يتحذف '+cmAr(sel.size)+' عائلة من الكشف. بتقدر ترجّعهم بعدين من «كشوفات العائلات».'):('Delete '+sel.size+' families? You can restore them from Family lists.'),A?'نعم، احذف':'Yes, delete',()=>{const now=Date.now();sel.forEach(id=>{const i=camp.fam.findIndex(x=>x.id===id);if(i>-1)camp.fam[i]=Object.assign(clone(camp.fam[i]),{ts:now,del:1})});cmSave();sel.clear();selMode=false;updHd();renderList();toast(A?'تم الحذف':'Deleted')})};
  w.querySelector('#cmfq').addEventListener('input',e=>{cmFQ=e.target.value;renderList()});
@@ -3161,12 +3162,19 @@ function cmGotInfo(d,ix){ix=ix||cmGotIx();const act=new Map(),rm=[],unk=[];
   const e=act.get(f.id);if(e){e.src.push(id);e.t=Math.max(e.t,t)}else act.set(f.id,{f,src:[id],t})});
  return{act,rm,unk,n:act.size+rm.length+unk.length,miss:cmL('fam').length-act.size}}
 // شو استلمت العيلة من الأول
-function cmFamHist(id){const A=lang==='ar',f=camp.fam.find(x=>x.id===id);if(!f)return;const ix=cmGotIx(),k=cmGotKey(f),got=[],miss=[];
+function cmHistOf(f){const id=f.id,ix=cmGotIx(),k=cmGotKey(f),got=[],miss=[];
  cmL('dist').sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(b.ts||0)-(a.ts||0)).forEach(d=>{const G=cmGotInfo(d,ix),e=G.act.get(id)||G.rm.find(x=>x.f.id===id||(k&&cmGotKey(x.f)===k));
   if(e)got.push({d,t:e.t});else miss.push({d,unk:G.unk.length})});
- const day=d=>d.date?tkDate(d.date,A?'ar':'en'):'',tot=got.length+miss.length,hid=latin(cmId(f.hid)).replace(/\D/g,'');
+ return{got,miss}}
+function cmHistRow(o,on){const A=lang==='ar',day=o.d.date?tkDate(o.d.date,A?'ar':'en'):'';
+ return `<div class="fhrow${on?' on':''}"><span class="fhic">${on?'✓':'–'}</span><div class="fhm"><b>${esc(o.d.what||(A?'توزيع':'Distribution'))}</b><span>${esc([o.d.org||'',day].filter(Boolean).join(' · '))}</span>${!on&&o.unk?`<em>${A?'مش مؤكد: بهالتوزيع في استلام لعيلة انمسح اسمها':'Unsure: this one has a receipt with no name'}</em>`:''}</div>${on&&o.t?`<span class="qrtm">${new Date(o.t).toLocaleTimeString(A?'ar':'en-GB',{hour:'numeric',minute:'2-digit'})}</span>`:''}</div>`}
+// خانة «المستلم من المخيم» بصفحة العيلة: للعرض بس، بتتعبّى لحالها من التوزيعات
+function cmHistBox(f){const {got}=cmHistOf(f);
+ return `<div class="rphead">${X('المستلم من المخيم','Received from the camp')} <span class="fhn">(${cmNA(got.length)})</span></div>`+(got.length?`<div class="fhl fhbox">${got.map(o=>cmHistRow(o,1)).join('')}</div>`:`<p class="hint">${X('لسا ما استلمت شي. أول ما تكبس «استلم» بأي توزيع، بيبين هون لحاله.','Nothing yet. Receipts from distributions show up here.')}</p>`)}
+function cmFamHist(id){const A=lang==='ar',f=camp.fam.find(x=>x.id===id);if(!f)return;const {got,miss}=cmHistOf(f);
+ const tot=got.length+miss.length,hid=latin(cmId(f.hid)).replace(/\D/g,'');
  const sub=[f.tent?(A?'خيمة ':'Tent ')+f.tent:'',cmNum(f.size)?cmNA(cmNum(f.size))+(A?' أفراد':' people'):'',hid?(A?'هوية …':'ID …')+hid.slice(-4):''].filter(Boolean).join(' · ');
- const row=(o,on)=>`<div class="fhrow${on?' on':''}"><span class="fhic">${on?'✓':'–'}</span><div class="fhm"><b>${esc(o.d.what||(A?'توزيع':'Distribution'))}</b><span>${esc([o.d.org||'',day(o.d)].filter(Boolean).join(' · '))}</span>${!on&&o.unk?`<em>${A?'مش مؤكد: بهالتوزيع في استلام لعيلة انمسح اسمها':'Unsure: this one has a receipt with no name'}</em>`:''}</div>${on&&o.t?`<span class="qrtm">${new Date(o.t).toLocaleTimeString(A?'ar':'en-GB',{hour:'numeric',minute:'2-digit'})}</span>`:''}</div>`;
+ const row=cmHistRow;
  const s=sheet(`<h2 dir="auto">${esc(f.head||f.wife||'')}</h2>${sub?`<p class="hint fhsub">${esc(sub)}</p>`:''}${f.del?`<p class="fhrm">${A?'هالعيلة مش بالكشف المعتمد هلأ':'Not in the approved list now'}</p>`:''}
   ${tot?`<div class="fhsum"><b>${cmNA(got.length)}</b><span>${A?'استلام من أصل '+cmNA(tot)+(tot>2&&tot<11?' توزيعات':' توزيع'):'received of '+tot+' distributions'}</span></div>`:''}
   ${got.length?`<div class="fhh">${A?'شو استلمت':'Received'}</div><div class="fhl">${got.map(o=>row(o,1)).join('')}</div>`:`<p class="hint fhsub">${tot?(A?'لسا ما استلمت ولا شي':'Nothing received yet'):(A?'لسا ما في توزيعات مسجّلة':'No distributions yet')}</p>`}
@@ -3697,6 +3705,7 @@ function cmFam(id,pre){const ex=id?camp.fam.find(x=>x.id===id):null,f=ex?clone(e
   ${n2(cmF('fZ',FL.size,f.size,{num:1}),cmF('fT',FL.tent,f.tent))}${n2(cmF('fP',FL.phone,f.phone,{num:1,dir:'ltr',type:'tel'}),cmF('fO',FL.origin,f.origin))}${n2(cmF('fHo',FL.housing,f.housing),cmF('fPl',FL.place,f.place))}
   <div class="rphead" style="margin:4px 0 0">${X('الحالات الخاصة (عدد)','Vulnerable (count)')}</div>${n2(cmF('fU',FL.u5,f.u5,{num:1}),cmF('fOl',FL.old,f.old,{num:1}))}${n2(cmF('fPr',FL.preg,f.preg,{num:1}),cmF('fD',FL.dis,f.dis,{num:1}))}
   ${cmMemSection(f)}<label class="fld">${FL.notes}<textarea class="in cmin" id="fN" dir="auto" rows="2">${esc(f.notes||'')}</textarea></label>
+  ${ex?cmHistBox(ex):''}
   ${ex&&!ro?`<button class="b dng" id="fDel" style="width:100%;margin-top:16px">${t('del')}</button>`:''}</div>`;
  const y0=window.pageYOffset||document.documentElement.scrollTop||0;
  document.body.appendChild(w);const fit=panelFit(w),s=w.querySelector('#cmfamb');
@@ -3760,7 +3769,7 @@ $('#grid').addEventListener('click',e=>{if(tab!==7)return;const g=(a)=>e.target.
  if((b=g('data-cmff'))){cmFF=b.dataset.cmff;b.parentNode.querySelectorAll('.fchip').forEach(c=>c.classList.toggle('on',c===b));const L=document.getElementById('cmflist');if(L)L.innerHTML=cmFamListHTML();return}
  if((b=g('data-cmfs'))){cmFS=b.dataset.cmfs;b.parentNode.querySelectorAll('.fchip').forEach(c=>c.classList.toggle('on',c===b));const L=document.getElementById('cmflist');if(L)L.innerHTML=cmFamListHTML();return}
  if((b=g('data-cmv'))){if(b.dataset.cmv==='fam'){cmFamScreen();return}if(b.dataset.cmv==='saved'){cmListsScreen();return}cmView=b.dataset.cmv;render();return}
- if((b=g('data-cmfam'))){cmFamHist(b.dataset.cmfam);return}
+ if((b=g('data-cmfam'))){cmFam(b.dataset.cmfam);return}
  if((b=g('data-cmcom'))){cmCom(b.dataset.cmcom);return}
  if((b=g('data-cmrole'))){cmCom(null,b.dataset.cmrole);return}
  if((b=g('data-cmmeet'))){cmMeet(b.dataset.cmmeet);return}
